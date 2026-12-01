@@ -358,7 +358,7 @@ overrides:
   minimatch@>=10.0.0 <10.2.1: '>=11.0.4'
   minimatch@>=10.0.0 <10.2.3: '>=10.2.6'
   minimatch@>=5.0.0 <5.1.7: '>=11.0.10'
-  minimatch@>=5.0.0 <5.1.8: '>=11.0.4'
+  minimatch@>=5.0.0 <5.1.8: '>=11.0.10'
   minimatch@>=9.0.0 <9.0.6: '>=11.0.10'
   minimatch@>=9.0.0 <9.0.7: '>=11.0.4'
   path-to-regexp@>=8.0.0 <8.4.0: '>=8.4.2'
@@ -14359,7 +14359,7 @@ snapshots:
       fs.realpath: 1.0.0
       inflight: 1.0.6
       inherits: 2.0.4
-      minimatch: 11.0.4
+      minimatch: 11.0.10
       once: 1.4.0
 
   global-directory@5.0.0:
