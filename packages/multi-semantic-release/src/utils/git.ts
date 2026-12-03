@@ -24,6 +24,20 @@ const getHeadCommit = async (cwd: string): Promise<string> => {
 const getHeadCommitSync = (cwd: string): string => execaSync("git", ["rev-parse", HEAD], { cwd }).stdout.trim();
 
 /**
+ * Resolve a tag to the commit it points to.
+ * @param tag The tag name.
+ * @param options The execa options.
+ * @param options.cwd The working directory.
+ * @param options.env The environment variables.
+ * @returns The commit SHA the tag points to.
+ */
+const getTagHead = async (tag: string, options: { cwd: string; env?: Record<string, string | undefined> }): Promise<string> => {
+    const result = await execa("git", ["rev-list", "-1", tag], options);
+
+    return result.stdout;
+};
+
+/**
  * List the given files that changed between two commits, relative to `cwd`.
  * Fails instead of reporting no changes, so an unavailable commit (e.g. in a shallow clone) can't silently skip releases.
  * @param cwd The working directory.
@@ -77,4 +91,4 @@ const readFileAtCommit = async (cwd: string, gitHead: string, path: string): Pro
     return undefined;
 };
 
-export { getChangedFiles, getHeadCommit, getHeadCommitSync, isCommitAvailable, readFileAtCommit };
+export { getChangedFiles, getHeadCommit, getHeadCommitSync, getTagHead, isCommitAvailable, readFileAtCommit };

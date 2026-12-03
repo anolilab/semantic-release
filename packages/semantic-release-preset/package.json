@@ -127,7 +127,7 @@
     "peerDependencies": {
         "@anolilab/semantic-release-pnpm": "8.1.37",
         "@semantic-release/npm": "catalog:cli",
-        "semantic-release": "catalog:cli",
+        "semantic-release": "^25.0.9 || ^26.0.0",
         "semantic-release-yarn": "catalog:cli"
     },
     "peerDependenciesMeta": {

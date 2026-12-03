@@ -62,7 +62,15 @@ jobs:
                 os:
                     - "ubuntu-latest"
                 node_version: ["22", "24", "25", "26"]
-                semantic_release_version: ["^24", "^25"]
+                semantic_release_version: ["^24", "^25", "^26"]
+                # semantic-release 26 requires Node.js >=26.13
+                exclude:
+                    - node_version: "22"
+                      semantic_release_version: "^26"
+                    - node_version: "24"
+                      semantic_release_version: "^26"
+                    - node_version: "25"
+                      semantic_release_version: "^26"
             fail-fast: false
         runs-on: "${{ matrix.os }}"
         env:

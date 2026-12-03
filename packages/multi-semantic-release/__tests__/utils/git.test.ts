@@ -3,8 +3,8 @@ import { resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { getChangedFiles, getHeadCommit, readFileAtCommit } from "../../src/utils/git";
-import { gitCommitAll, gitInit } from "../helpers/git";
+import { getChangedFiles, getHeadCommit, getTagHead, readFileAtCommit } from "../../src/utils/git";
+import { gitCommitAll, gitInit, gitTag } from "../helpers/git";
 
 const UNAVAILABLE_COMMIT = "0123456789abcdef0123456789abcdef01234567";
 
@@ -104,6 +104,25 @@ describe("git", () => {
             const sha = gitCommitAll(cwd, "feat: initial commit");
 
             await expect(getHeadCommit(cwd)).resolves.toBe(sha);
+        });
+    });
+
+    describe("getTagHead()", () => {
+        it("should resolve a tag to the commit it points to", async () => {
+            expect.assertions(1);
+
+            const cwd = gitInit();
+
+            writeFileSync(resolve(cwd, "README.md"), "# Test\n");
+
+            const taggedSha = gitCommitAll(cwd, "feat: initial commit");
+
+            gitTag(cwd, "v1.0.0");
+
+            writeFileSync(resolve(cwd, "README.md"), "# Test 2\n");
+            gitCommitAll(cwd, "fix: update readme");
+
+            await expect(getTagHead("v1.0.0", { cwd })).resolves.toBe(taggedSha);
         });
     });
 });

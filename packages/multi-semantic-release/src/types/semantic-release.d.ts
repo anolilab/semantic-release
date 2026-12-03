@@ -1,7 +1,3 @@
-declare module "semantic-release/lib/git.js" {
-    export function getTagHead(tag: string, options: { cwd: string; env: Record<string, string> }): Promise<string>;
-}
-
 declare module "semantic-release/lib/get-config.js" {
     import type { Options } from "semantic-release";
 
