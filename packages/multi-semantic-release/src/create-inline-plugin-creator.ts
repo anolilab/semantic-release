@@ -1,7 +1,6 @@
 /* eslint-disable jsdoc/match-description */
 // eslint-disable-next-line e18e/ban-dependencies
 import { execa } from "execa";
-import { getTagHead } from "semantic-release/lib/git.js";
 import type { ReleaseType } from "semver";
 
 import getCommitsFiltered from "./get-commits-filtered";
@@ -12,7 +11,7 @@ import cleanPath from "./utils/clean-path";
 import type { CatalogChanges } from "./utils/detect-catalog-changes";
 import { detectCatalogChanges, getPackageCatalogChanges } from "./utils/detect-catalog-changes";
 import { createRootFileChangeDetector, formatRootFileChanges, omitDependencyChanges } from "./utils/detect-root-file-changes";
-import { getHeadCommit, isCommitAvailable } from "./utils/git";
+import { getHeadCommit, getTagHead, isCommitAvailable } from "./utils/git";
 import memoize from "./utils/memoize";
 import { maxReleaseType } from "./utils/release-type";
 

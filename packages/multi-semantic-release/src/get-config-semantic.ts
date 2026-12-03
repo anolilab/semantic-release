@@ -1,4 +1,7 @@
-import semanticGetConfig from "semantic-release/lib/get-config.js";
+import { createRequire } from "node:module";
+
+import semrelPkgJson from "semantic-release/package.json" with { type: "json" };
+import semver from "semver";
 import signale from "signale";
 // eslint-disable-next-line e18e/ban-dependencies
 import { WritableStreamBuffer } from "stream-buffers";
@@ -9,7 +12,48 @@ type Logger = {
     failure: (...args: unknown[]) => void;
 };
 
+type ConfigContext = {
+    cwd: string;
+    env: Record<string, string>;
+    logger: Record<string, unknown>;
+    stderr: NodeJS.WriteStream;
+    stdout: NodeJS.WriteStream;
+};
+
+type SemanticConfig = { options: Record<string, unknown>; plugins: Record<string, unknown> };
+
+type GetConfig = (context: ConfigContext, options: Record<string, unknown>) => Promise<SemanticConfig>;
+
 const { Signale } = signale;
+
+/** semantic-release 26 moved its engine, including the config loader, to `@semantic-release/core`. */
+const CORE_MAJOR_VERSION = 26;
+
+const SEMANTIC_RELEASE_PACKAGE_JSON = "semantic-release/package.json";
+
+const SEMANTIC_RELEASE_CORE = "@semantic-release/core";
+
+/**
+ * Load semantic-release's config loader for the installed version.
+ * `@semantic-release/core` is resolved from semantic-release's own directory, as it is its dependency, not ours.
+ * It is ESM, which `require()` loads on the Node.js versions semantic-release 26 supports.
+ * @returns A function with the signature of semantic-release's former `lib/get-config.js`.
+ */
+const loadGetConfig = async (): Promise<GetConfig> => {
+    if (semver.major(semrelPkgJson.version) < CORE_MAJOR_VERSION) {
+        const { default: getConfig } = await import("semantic-release/lib/get-config.js");
+
+        return getConfig;
+    }
+
+    // Require from semantic-release's own package.json, so the lookup also works where pnpm doesn't hoist its dependencies
+    const requireFromSemanticRelease = createRequire(createRequire(import.meta.url).resolve(SEMANTIC_RELEASE_PACKAGE_JSON));
+    const { resolveConfig } = requireFromSemanticRelease(SEMANTIC_RELEASE_CORE) as {
+        resolveConfig: (context: ConfigContext, options: Record<string, unknown>, configOptions: { buildPlugins: boolean }) => Promise<SemanticConfig>;
+    };
+
+    return async (context, options) => await resolveConfig(context, options, { buildPlugins: true });
+};
 
 /**
  * Get the release configuration options for a given directory.
@@ -29,14 +73,13 @@ interface GetConfigSemanticContext {
     stdout: NodeJS.WriteStream;
 }
 
-const getConfigSemantic = async (
-    { cwd, env, stderr, stdout }: GetConfigSemanticContext,
-    options: Record<string, unknown>,
-): Promise<{ options: Record<string, unknown>; plugins: Record<string, unknown> }> => {
+const getConfigSemantic = async ({ cwd, env, stderr, stdout }: GetConfigSemanticContext, options: Record<string, unknown>): Promise<SemanticConfig> => {
     try {
         const blackholeBuffer = new WritableStreamBuffer();
 
         const blackhole = new Signale({ stream: blackholeBuffer as unknown as NodeJS.WriteStream });
+
+        const semanticGetConfig = await loadGetConfig();
 
         return await semanticGetConfig({ cwd, env, logger: blackhole as unknown as Record<string, unknown>, stderr, stdout }, options);
     } catch (error: unknown) {
