@@ -33,6 +33,9 @@ const SEMANTIC_RELEASE_PACKAGE_JSON = "semantic-release/package.json";
 
 const SEMANTIC_RELEASE_CORE = "@semantic-release/core";
 
+/** Holds the default plugins semantic-release 26 passes to `resolveConfig()`, which itself only defaults to the commit analyzer. */
+const SEMANTIC_RELEASE_CONSTANTS = "./lib/definitions/constants.js";
+
 /**
  * Load semantic-release's config loader for the installed version.
  * `@semantic-release/core` is resolved from semantic-release's own directory, as it is its dependency, not ours.
@@ -49,10 +52,17 @@ const loadGetConfig = async (): Promise<GetConfig> => {
     // Require from semantic-release's own package.json, so the lookup also works where pnpm doesn't hoist its dependencies
     const requireFromSemanticRelease = createRequire(createRequire(import.meta.url).resolve(SEMANTIC_RELEASE_PACKAGE_JSON));
     const { resolveConfig } = requireFromSemanticRelease(SEMANTIC_RELEASE_CORE) as {
-        resolveConfig: (context: ConfigContext, options: Record<string, unknown>, configOptions: { buildPlugins: boolean }) => Promise<SemanticConfig>;
+        resolveConfig: (
+            context: ConfigContext,
+            options: Record<string, unknown>,
+            configOptions: { baseConfig: Record<string, unknown>; buildPlugins: boolean },
+        ) => Promise<SemanticConfig>;
+    };
+    const { SEMANTIC_RELEASE_DEFAULT_CONFIG } = requireFromSemanticRelease(SEMANTIC_RELEASE_CONSTANTS) as {
+        SEMANTIC_RELEASE_DEFAULT_CONFIG: Record<string, unknown>;
     };
 
-    return async (context, options) => await resolveConfig(context, options, { buildPlugins: true });
+    return async (context, options) => await resolveConfig(context, options, { baseConfig: SEMANTIC_RELEASE_DEFAULT_CONFIG, buildPlugins: true });
 };
 
 /**
