@@ -277,7 +277,9 @@ overrides:
   minimatch@<3.1.3: '>=11.0.10'
   minimatch@<3.1.4: '>=11.0.10'
   minimatch@>=10.0.0 <10.2.1: '>=11.0.10'
-  minimatch@>=10.0.0 <10.2.3: '>=10.2.6'
+  # Consumers that already resolve to 11.x must not land on 11.0.0 - 11.0.7: GHSA-cf2h-pxjq-68xw (high),
+  # GHSA-c859-jr93-m5j4 and GHSA-hqmv-qgp3-jx75 (moderate), fixed in 11.0.8.
+  minimatch@>=10.0.0 <10.2.3: '>=10.2.6 <11 || >=11.0.10'
   minimatch@>=5.0.0 <5.1.7: '>=11.0.10'
   minimatch@>=5.0.0 <5.1.8: '>=11.0.10'
   minimatch@>=9.0.0 <9.0.6: '>=11.0.10'
@@ -333,3 +335,6 @@ auditConfig:
     # eslint-plugin-import-x, nx, and typedoc import minimatch's `makeRe`, which minimatch 11
     # removed. No patched 10.x release exists. The patterns come from our own config.
     - GHSA-g3hv-75wg-m249
+    # GHSA-c859-jr93-m5j4 (minimatch.escape(), fixed in 11.0.8) on the same 10.2.x consumers, for
+    # the same reason. None of them calls `escape()`.
+    - GHSA-c859-jr93-m5j4
