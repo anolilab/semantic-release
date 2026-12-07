@@ -1,3 +1,11 @@
+## @anolilab/multi-semantic-release [4.6.4](https://github.com/anolilab/semantic-release/compare/@anolilab/multi-semantic-release@4.6.3...@anolilab/multi-semantic-release@4.6.4) (2026-12-07)
+
+### Bug Fixes
+
+* **multi-semantic-release:** keep the default plugins on semantic-release 26 ([ac2cb19](https://github.com/anolilab/semantic-release/commit/ac2cb19a8d17665b6f5ba6e4cc99de8d61a32b72))
+* **multi-semantic-release:** parse catalog yaml without @visulima/fs/yaml ([ae4f6a8](https://github.com/anolilab/semantic-release/commit/ae4f6a8aef9bde2bbd6799be50399c2605b21b11))
+* **multi-semantic-release:** support semantic-release 26 ([b7663e8](https://github.com/anolilab/semantic-release/commit/b7663e80ea321d7a6a7ad62c73f85aef0135e998)), closes [#601](https://github.com/anolilab/semantic-release/issues/601)
+
 ## @anolilab/multi-semantic-release [4.6.3](https://github.com/anolilab/semantic-release/compare/@anolilab/multi-semantic-release@4.6.2...@anolilab/multi-semantic-release@4.6.3) (2026-11-03)
 
 ### Bug Fixes
