@@ -13,7 +13,7 @@ jobs:
             security-events: "write"
             actions: "read"
             contents: "read"
-        uses: "anolilab/workflows/.github/workflows/codeql.yml@2bd348c5c236a10db670232e5b08619ccbaf55b3" # v21.0.5
+        uses: "anolilab/workflows/.github/workflows/codeql.yml@d089595fa18da0c7cfcded56bef11ca353394d38" # v26.0.13
         with:
             languages: "[\"javascript-typescript\"]"
             branches: "[\"main\"]"

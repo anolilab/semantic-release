@@ -64,7 +64,7 @@ jobs:
 
             - name: "Setup resources and environment"
               id: "setup"
-              uses: "anolilab/workflows/step/setup@2bd348c5c236a10db670232e5b08619ccbaf55b3" # v21.0.5 # main
+              uses: "anolilab/workflows/step/setup@d089595fa18da0c7cfcded56bef11ca353394d38" # v26.0.13
               with:
                   run-signatures-audit: "false"
                   node-version: "22.x"
@@ -85,7 +85,7 @@ jobs:
 
             - name: "Upload code coverage to codecov"
               continue-on-error: true # coverage upload must not block the release (codecov/keybase fetches are flaky)
-              uses: "anolilab/workflows/step/codecov@2bd348c5c236a10db670232e5b08619ccbaf55b3" # v21.0.5 # main
+              uses: "anolilab/workflows/step/codecov@d089595fa18da0c7cfcded56bef11ca353394d38" # v26.0.13
               with:
                   run-lint: "false"
                   codecov-token: "${{ secrets.CODECOV_TOKEN }}"

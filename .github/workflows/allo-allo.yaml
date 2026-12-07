@@ -16,7 +16,7 @@ permissions:
 
 jobs:
     allo-allo:
-        uses: "anolilab/workflows/.github/workflows/allo-allo.yml@2bd348c5c236a10db670232e5b08619ccbaf55b3" # v21.0.5 # main
+        uses: "anolilab/workflows/.github/workflows/allo-allo.yml@d089595fa18da0c7cfcded56bef11ca353394d38" # v26.0.13
         with:
             target-repo: "anolilab/semantic-release"
             onboarding-lead: "prisis"

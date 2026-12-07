@@ -99,7 +99,7 @@ jobs:
 
             - name: "Setup resources and environment"
               id: "setup"
-              uses: "anolilab/workflows/step/setup@2bd348c5c236a10db670232e5b08619ccbaf55b3" # v21.0.5 # main
+              uses: "anolilab/workflows/step/setup@d089595fa18da0c7cfcded56bef11ca353394d38" # v26.0.13
               with:
                   node-version: "${{ matrix.node_version }}"
                   enable-nx-cache: false
@@ -162,7 +162,7 @@ jobs:
 
             - name: "Setup resources and environment"
               id: "setup"
-              uses: "anolilab/workflows/step/setup@2bd348c5c236a10db670232e5b08619ccbaf55b3" # v21.0.5 # main
+              uses: "anolilab/workflows/step/setup@d089595fa18da0c7cfcded56bef11ca353394d38" # v26.0.13
               with:
                   node-version: "${{ matrix.node_version }}"
                   npm-version: "${{ matrix.node_version == '25' && '11' || 'latest' }}"
@@ -209,7 +209,7 @@ jobs:
               # Coverage upload is informational and depends on the flaky codecov.io network path;
               # do not fail the required "Check Test Run" gate when the upload itself errors.
               continue-on-error: true
-              uses: "anolilab/workflows/step/codecov@2bd348c5c236a10db670232e5b08619ccbaf55b3" # v21.0.5 # main
+              uses: "anolilab/workflows/step/codecov@d089595fa18da0c7cfcded56bef11ca353394d38" # v26.0.13
               with:
                   run-lint: "needs.files-changed.outputs.codecov == 'true'"
                   codecov-token: "${{ secrets.CODECOV_TOKEN }}"
