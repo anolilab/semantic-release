@@ -340,3 +340,7 @@ auditConfig:
     # GHSA-c859-jr93-m5j4 (minimatch.escape(), fixed in 11.0.8) on the same 10.2.x consumers, for
     # the same reason. None of them calls `escape()`.
     - GHSA-c859-jr93-m5j4
+    # GHSA-c6wh-w8c3-cv3g (glob <=14.0.5) is unfixable for commitizen@4.3.2, which depends on
+    # glob 7.x; glob 9+ is a breaking API change and cannot be overridden safely. commitizen is a
+    # local dev CLI and does not evaluate ignore patterns against brace-containing cwd paths.
+    - GHSA-c6wh-w8c3-cv3g
