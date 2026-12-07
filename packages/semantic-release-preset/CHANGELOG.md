@@ -1,3 +1,9 @@
+## @anolilab/semantic-release-preset [13.4.40](https://github.com/anolilab/semantic-release/compare/@anolilab/semantic-release-preset@13.4.39...@anolilab/semantic-release-preset@13.4.40) (2026-12-07)
+
+### Bug Fixes
+
+* **semantic-release-preset:** allow semantic-release 26 as peer dependency ([8871b94](https://github.com/anolilab/semantic-release/commit/8871b94badfbfe226202bd2315f947e2f23e8eb1))
+
 ## @anolilab/semantic-release-preset [13.4.39](https://github.com/anolilab/semantic-release/compare/@anolilab/semantic-release-preset@13.4.38...@anolilab/semantic-release-preset@13.4.39) (2026-11-02)
 
 
