@@ -1,3 +1,16 @@
+## @anolilab/multi-semantic-release [4.6.5](https://github.com/anolilab/semantic-release/compare/@anolilab/multi-semantic-release@4.6.4...@anolilab/multi-semantic-release@4.6.5) (2026-12-16)
+
+### Bug Fixes
+
+* **deps:** resolve pnpm audit findings ([5c1c77c](https://github.com/anolilab/semantic-release/commit/5c1c77c3ae72bbb141d9ce929eca61591661ebf9))
+
+
+### Dependencies
+
+* **@anolilab/semantic-release-clean-package-json:** upgraded to 5.5.30
+* **@anolilab/semantic-release-pnpm:** upgraded to 8.1.38
+* **semver:** 7.8.5 → 7.8.6
+
 ## @anolilab/multi-semantic-release [4.6.4](https://github.com/anolilab/semantic-release/compare/@anolilab/multi-semantic-release@4.6.3...@anolilab/multi-semantic-release@4.6.4) (2026-12-07)
 
 ### Bug Fixes
