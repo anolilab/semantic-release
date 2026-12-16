@@ -283,7 +283,7 @@ overrides:
   minimatch@>=10.0.0 <10.2.3: '>=10.2.6 <11 || >=11.0.10'
   # eslint-plugin-import-x imports minimatch's `makeRe`, which minimatch 11 removed. Pin it to 10.x
   # explicitly; the broader overrides above would otherwise resolve it to 11.x.
-  eslint-plugin-import-x>minimatch: '>=10.2.6 <11'
+  eslint-plugin-import-x>minimatch: '>=10.2.6 <12'
   minimatch@>=5.0.0 <5.1.7: '>=11.0.10'
   minimatch@>=5.0.0 <5.1.8: '>=11.0.10'
   minimatch@>=9.0.0 <9.0.6: '>=11.0.10'
