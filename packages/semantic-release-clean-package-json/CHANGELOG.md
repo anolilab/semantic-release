@@ -1,3 +1,14 @@
+## @anolilab/semantic-release-clean-package-json [5.5.30](https://github.com/anolilab/semantic-release/compare/@anolilab/semantic-release-clean-package-json@5.5.29...@anolilab/semantic-release-clean-package-json@5.5.30) (2026-12-16)
+
+### Bug Fixes
+
+* **deps:** resolve pnpm audit findings ([5c1c77c](https://github.com/anolilab/semantic-release/commit/5c1c77c3ae72bbb141d9ce929eca61591661ebf9))
+
+
+### Dependencies
+
+* **@anolilab/semantic-release-pnpm:** upgraded to 8.1.38
+
 ## @anolilab/semantic-release-clean-package-json [5.5.29](https://github.com/anolilab/semantic-release/compare/@anolilab/semantic-release-clean-package-json@5.5.28...@anolilab/semantic-release-clean-package-json@5.5.29) (2026-11-02)
 
 ### Miscellaneous Chores
