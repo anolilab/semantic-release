@@ -36,7 +36,7 @@ jobs:
 
         steps:
             - name: "Harden Runner"
-              uses: "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a" # v2.22.4
+              uses: "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab" # v2.24.0
               with:
                   egress-policy: "audit"
 
@@ -64,7 +64,7 @@ jobs:
 
             - name: "Setup resources and environment"
               id: "setup"
-              uses: "anolilab/workflows/step/setup@2bd348c5c236a10db670232e5b08619ccbaf55b3" # v21.0.5 # main
+              uses: "anolilab/workflows/step/setup@d089595fa18da0c7cfcded56bef11ca353394d38" # v26.0.13
               with:
                   run-signatures-audit: "false"
                   node-version: "22.x"
@@ -85,7 +85,7 @@ jobs:
 
             - name: "Upload code coverage to codecov"
               continue-on-error: true # coverage upload must not block the release (codecov/keybase fetches are flaky)
-              uses: "anolilab/workflows/step/codecov@2bd348c5c236a10db670232e5b08619ccbaf55b3" # v21.0.5 # main
+              uses: "anolilab/workflows/step/codecov@d089595fa18da0c7cfcded56bef11ca353394d38" # v26.0.13
               with:
                   run-lint: "false"
                   codecov-token: "${{ secrets.CODECOV_TOKEN }}"
@@ -118,7 +118,7 @@ jobs:
 
             - name: "Commit refreshed lockfile"
               if: "success()"
-              uses: "stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c" # v7.2.1
+              uses: "stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6" # v7.3.1
               with:
                   file_pattern: "pnpm-lock.yaml"
                   commit_message: "chore(deps): sync pnpm-lock.yaml with released manifests [skip ci]"

@@ -1,5 +1,4 @@
-import { isAccessibleSync, readJson } from "@visulima/fs";
-import { readYamlSync } from "@visulima/fs/yaml";
+import { isAccessibleSync, readFileSync, readJson } from "@visulima/fs";
 import { resolve } from "@visulima/path";
 import { parse as parseYaml } from "yaml";
 
@@ -63,7 +62,7 @@ const parsePnpmCatalog = (cwd: string): Record<string, Record<string, string>> |
     }
 
     try {
-        const parsed = readYamlSync(catalogPath) as CatalogFile;
+        const parsed = parseYaml(readFileSync(catalogPath)) as CatalogFile;
 
         return getPnpmCatalogs(parsed);
     } catch (error) {

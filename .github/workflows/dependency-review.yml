@@ -8,4 +8,4 @@ jobs:
         permissions:
             contents: "read"
             pull-requests: "write"
-        uses: "anolilab/workflows/.github/workflows/dependency-review.yml@2bd348c5c236a10db670232e5b08619ccbaf55b3" # v21.0.5
+        uses: "anolilab/workflows/.github/workflows/dependency-review.yml@d089595fa18da0c7cfcded56bef11ca353394d38" # v26.0.13
