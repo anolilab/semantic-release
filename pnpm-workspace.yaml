@@ -281,6 +281,9 @@ overrides:
   # Consumers that already resolve to 11.x must not land on 11.0.0 - 11.0.7: GHSA-cf2h-pxjq-68xw (high),
   # GHSA-c859-jr93-m5j4 and GHSA-hqmv-qgp3-jx75 (moderate), fixed in 11.0.8.
   minimatch@>=10.0.0 <10.2.3: '>=10.2.6 <11 || >=11.0.10'
+  # eslint-plugin-import-x imports minimatch's `makeRe`, which minimatch 11 removed. Pin it to 10.x
+  # explicitly; the broader overrides above would otherwise resolve it to 11.x.
+  eslint-plugin-import-x>minimatch: '>=10.2.6 <11'
   minimatch@>=5.0.0 <5.1.7: '>=11.0.10'
   minimatch@>=5.0.0 <5.1.8: '>=11.0.10'
   minimatch@>=9.0.0 <9.0.6: '>=11.0.10'
