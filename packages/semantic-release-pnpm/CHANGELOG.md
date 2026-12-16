@@ -1,3 +1,15 @@
+## @anolilab/semantic-release-pnpm [8.1.38](https://github.com/anolilab/semantic-release/compare/@anolilab/semantic-release-pnpm@8.1.37...@anolilab/semantic-release-pnpm@8.1.38) (2026-12-16)
+
+### Bug Fixes
+
+* **deps:** resolve pnpm audit findings ([5c1c77c](https://github.com/anolilab/semantic-release/commit/5c1c77c3ae72bbb141d9ce929eca61591661ebf9))
+
+
+### Dependencies
+
+* **@anolilab/rc:** upgraded to 4.0.10
+* **semver:** 7.8.5 → 7.8.6
+
 ## @anolilab/semantic-release-pnpm [8.1.37](https://github.com/anolilab/semantic-release/compare/@anolilab/semantic-release-pnpm@8.1.36...@anolilab/semantic-release-pnpm@8.1.37) (2026-11-02)
 
 ### Miscellaneous Chores
