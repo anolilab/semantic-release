@@ -126,4 +126,96 @@ describe("resolveReleaseType()", () => {
 
         expect(resolveReleaseType(package4)).toBe("patch");
     });
+
+    describe("analyzed dependencies", () => {
+        const createPackage = (name: string, localDependencies: Package[]): Package =>
+            ({
+                _lastRelease: { version: "1.0.0" },
+                localDeps: localDependencies,
+                manifest: { dependencies: Object.fromEntries(localDependencies.map((dependency) => [dependency.name, "1.0.0"])), name },
+                name,
+            }) as unknown as Package;
+
+        // What the analyzeCommits step does for each package, in dependency order.
+        const analyze = (package_: Package, commitType?: "major" | "minor" | "patch"): string | undefined => {
+            /* eslint-disable no-param-reassign */
+            package_._nextType = commitType;
+            package_._analyzed = true;
+            package_._nextType = resolveReleaseType(package_) as Package["_nextType"];
+            /* eslint-enable no-param-reassign */
+
+            return package_._nextType ?? undefined;
+        };
+
+        it("does not walk the dependencies of an analyzed package again", () => {
+            expect.assertions(2);
+
+            const packages: Package[] = [];
+            let reads = 0;
+
+            // Every package depends on all packages before it, so the number of paths doubles with each one.
+            for (let index = 0; index < 8; index += 1) {
+                const localDependencies = [...packages];
+                const package_ = createPackage(`package-${String(index)}`, localDependencies);
+
+                Object.defineProperty(package_, "localDeps", {
+                    get: () => {
+                        reads += 1;
+
+                        return localDependencies;
+                    },
+                });
+
+                packages.push(package_);
+            }
+
+            expect(packages.map((package_) => analyze(package_))).toStrictEqual(packages.map(() => undefined));
+            // A few reads per package, not one per path.
+            expect(reads).toBeLessThan(packages.length * 10);
+        });
+
+        it("cascades a release through analyzed packages", () => {
+            expect.assertions(5);
+
+            const a = createPackage("a", []);
+            const b = createPackage("b", [a]);
+            const c = createPackage("c", [b]);
+            const unrelated = createPackage("unrelated", []);
+
+            expect(analyze(a, "minor")).toBe("minor");
+            expect(analyze(b)).toBe("patch");
+            expect(analyze(c)).toBe("patch");
+            expect(analyze(unrelated)).toBeUndefined();
+            expect([b.manifest.dependencies, c.manifest.dependencies]).toStrictEqual([{ a: "1.1.0" }, { b: "1.0.1" }]);
+        });
+
+        it("still resolves a dependency that has not been analyzed yet", () => {
+            expect.assertions(1);
+
+            const a = createPackage("a", []);
+            const b = createPackage("b", [a]);
+            const c = createPackage("c", [b]);
+
+            a._nextType = "minor";
+
+            expect(analyze(c)).toBe("patch");
+        });
+
+        it("does not depend on a release an analyzed package of a cycle did not get", () => {
+            expect.assertions(4);
+
+            const a = createPackage("a", []);
+            const b = createPackage("b", [a]);
+            const c = createPackage("c", [a]);
+
+            a.localDeps.push(b);
+            (a.manifest.dependencies as Record<string, string>).b = "1.0.0";
+
+            // `a` is analyzed before the commits of `b` are known and is not released in this run.
+            expect(analyze(a)).toBeUndefined();
+            expect(analyze(b, "minor")).toBe("minor");
+            expect(analyze(c)).toBeUndefined();
+            expect(c.manifest.dependencies).toStrictEqual({ a: "1.0.0" });
+        });
+    });
 });

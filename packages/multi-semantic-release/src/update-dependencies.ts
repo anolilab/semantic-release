@@ -161,8 +161,12 @@ const getDependentRelease = (
         .filter((p: Package) => !ignore.includes(p))
         // eslint-disable-next-line unicorn/no-array-reduce, sonarjs/cognitive-complexity
         .reduce((releaseType: string | undefined, p: Package): string | undefined => {
-            // eslint-disable-next-line @typescript-eslint/no-use-before-define
-            const nextType: string | undefined = resolveReleaseType(p, bumpStrategy, releaseStrategy, [...ignore, packageJson], prefix);
+            // Packages are analyzed in dependency order, so the release type of an analyzed dependency is final.
+            // Resolving it again would walk its whole dependency graph once per path that leads to it.
+            const nextType: string | undefined = p._analyzed
+                ? (p._nextType ?? undefined)
+                : // eslint-disable-next-line @typescript-eslint/no-use-before-define
+                  resolveReleaseType(p, bumpStrategy, releaseStrategy, [...ignore, packageJson], prefix);
             let nextVersion: string | undefined;
 
             if (nextType) {
@@ -178,7 +182,7 @@ const getDependentRelease = (
             let effectiveNextVersion = nextVersion;
 
             // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-            if (!nextType && p.localDeps && p.localDeps.length > 0) {
+            if (!nextType && !p._analyzed && p.localDeps && p.localDeps.length > 0) {
                 const nestedReleaseType = getDependentRelease(p, bumpStrategy, releaseStrategy, [...ignore, packageJson], prefix);
 
                 if (nestedReleaseType) {
@@ -447,7 +451,7 @@ export const resolveReleaseType = (
             }
 
             // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-            if (dependency.localDeps && dependency.localDeps.length > 0) {
+            if (!dependency._analyzed && dependency.localDeps && dependency.localDeps.length > 0) {
                 const nestedType = getDependentRelease(dependency, bumpStrategy, releaseStrategy, [...ignore, packageJson], prefix);
 
                 return nestedType !== undefined;
