@@ -1,3 +1,13 @@
+## @anolilab/rc [4.0.10](https://github.com/anolilab/semantic-release/compare/@anolilab/rc@4.0.9...@anolilab/rc@4.0.10) (2026-12-16)
+
+### Bug Fixes
+
+* **deps:** resolve pnpm audit findings ([5c1c77c](https://github.com/anolilab/semantic-release/commit/5c1c77c3ae72bbb141d9ce929eca61591661ebf9))
+
+### Miscellaneous Chores
+
+* **deps:** combine open Renovate updates ([3a97318](https://github.com/anolilab/semantic-release/commit/3a97318ab100b0bdd11abd5c078b1a17869b9927))
+
 ## @anolilab/rc [4.0.9](https://github.com/anolilab/semantic-release/compare/@anolilab/rc@4.0.8...@anolilab/rc@4.0.9) (2026-09-08)
 
 ### Bug Fixes
