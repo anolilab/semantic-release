@@ -1,3 +1,9 @@
+## @anolilab/multi-semantic-release [4.6.6](https://github.com/anolilab/semantic-release/compare/@anolilab/multi-semantic-release@4.6.5...@anolilab/multi-semantic-release@4.6.6) (2026-12-16)
+
+### Performance Improvements
+
+* **multi-semantic-release:** resolve the release type of a dependency once ([9eb6edd](https://github.com/anolilab/semantic-release/commit/9eb6eddccb68faa6ea1c7aa28ca1877ddb12c174))
+
 ## @anolilab/multi-semantic-release [4.6.5](https://github.com/anolilab/semantic-release/compare/@anolilab/multi-semantic-release@4.6.4...@anolilab/multi-semantic-release@4.6.5) (2026-12-16)
 
 ### Bug Fixes
