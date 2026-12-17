@@ -105,6 +105,9 @@ export interface ReleaseResult {
     releases?: Release[];
 }
 
+// Runs the publish step of a package; with publishConcurrency > 1, other packages can be released while it runs
+export type RunPublish = <T>(publish: () => Promise<T>) => Promise<T>;
+
 // Plugin functions interface (matches semantic-release plugin structure)
 export interface PluginFunctions {
     analyzeCommits?: (context: SemanticReleaseContext) => Promise<string | null | undefined>;
@@ -182,6 +185,8 @@ export interface MultiReleaseConfig {
     firstParent?: boolean;
     ignorePackages?: string[];
     ignorePrivate?: boolean;
+    // Number of packages that can publish at the same time
+    publishConcurrency?: number;
     rootFiles?: RootFilesConfig;
     /** @deprecated Use `rootFiles.packages`. */
     rootFilesPackages?: string[];
