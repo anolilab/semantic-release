@@ -70,6 +70,7 @@ const getConfigMultiSemrel = async (cwd: string, cliOptions: Flags): Promise<Mul
             ignorePackages: [],
             ignorePrivate: true,
             logLevel: "info",
+            publishConcurrency: 1,
             rootFiles: {
                 files: [],
                 packages: [],

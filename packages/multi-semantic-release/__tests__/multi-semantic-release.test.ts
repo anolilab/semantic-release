@@ -1,6 +1,7 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
 // eslint-disable-next-line e18e/ban-dependencies
@@ -8,9 +9,9 @@ import { WritableStreamBuffer } from "stream-buffers";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import multiSemanticRelease from "../src/multi-semantic-release";
-import type { Package, ReleaseResult as ReleaseResultType } from "../src/types";
+import type { Flags, Package, ReleaseResult as ReleaseResultType, SemanticReleaseContext } from "../src/types";
 import { copyDirectory, createNewTestingFiles } from "./helpers/file";
-import { gitAdd, gitCommit, gitCommitAll, gitGetLog, gitInit, gitInitOrigin, gitPush, gitTag } from "./helpers/git";
+import { gitAdd, gitCommit, gitCommitAll, gitGetLog, gitGetTags, gitInit, gitInitOrigin, gitPush, gitTag } from "./helpers/git";
 import type { LockfileVersions } from "./helpers/pnpm-lockfile";
 import { buildPnpmLockfile } from "./helpers/pnpm-lockfile";
 
@@ -2174,6 +2175,213 @@ catalog:
             // deps.release "patch" applies to the catalog change instead of the lock file's major
             expect(result.nextRelease?.version).toBe("1.0.1");
             expect(result.nextRelease?.notes).toContain("* **dep:** ^1.0.0 → ^2.0.0");
+        });
+    });
+
+    describe("publishConcurrency", () => {
+        /**
+         * Release packages with a plugin that records its steps, so the order of the steps of all packages can be checked.
+         * @param packages The packages to release, by name, with their local dependencies.
+         * @param flags The flags to pass to multi-semantic-release.
+         * @param onPublish Runs as the publish step of a package.
+         * @param env The environment variables of the run.
+         * @returns The recorded steps, the tags on the remote and the promise of the run.
+         */
+        const recordRelease = (
+            packages: Record<string, string[]>,
+            flags: Flags,
+            onPublish: (name: string) => Promise<void> = async () => {},
+            env: Record<string, string> = environment,
+        ) => {
+            const cwd = gitInit();
+
+            writeFileSync(
+                resolve(cwd, "package.json"),
+                JSON.stringify({ name: "root", private: true, release: { noCi: true }, version: "0.0.0", workspaces: ["packages/*"] }),
+            );
+
+            for (const [name, dependencies] of Object.entries(packages)) {
+                const manifest = { dependencies: Object.fromEntries(dependencies.map((dependency) => [dependency, "*"])), name, version: "0.0.0" };
+
+                mkdirSync(resolve(cwd, "packages", name), { recursive: true });
+                writeFileSync(resolve(cwd, "packages", name, "package.json"), JSON.stringify(manifest));
+            }
+
+            gitCommitAll(cwd, "feat: Initial release");
+
+            const origin = gitInitOrigin(cwd);
+
+            gitPush(cwd);
+
+            const steps: string[] = [];
+            const record =
+                (step: string, run: (name: string) => Promise<void> = async () => {}) =>
+                async (_pluginOptions: Record<string, unknown>, { nextRelease }: SemanticReleaseContext): Promise<void> => {
+                    const name = nextRelease?.gitTag?.split("@", 1)[0] ?? "";
+
+                    steps.push(`${name}: ${step}`);
+                    await run(name);
+                    steps.push(`${name}: ${step} done`);
+                };
+
+            const run = multiSemanticRelease(
+                undefined,
+                {
+                    plugins: [
+                        "@semantic-release/commit-analyzer",
+                        { prepare: record("prepare"), publish: record("publish", onPublish), success: record("success") },
+                    ],
+                },
+                {
+                    cwd,
+                    env,
+                    stderr: new WritableStreamBuffer() as unknown as NodeJS.WriteStream,
+                    stdout: new WritableStreamBuffer() as unknown as NodeJS.WriteStream,
+                },
+                flags,
+            );
+
+            return { origin: fileURLToPath(origin), run, steps };
+        };
+
+        const getSteps = (name: string): string[] => ["prepare", "publish", "success"].flatMap((step) => [`${name}: ${step}`, `${name}: ${step} done`]);
+
+        /**
+         * Create a publish step that only ends once the given number of packages is publishing at the same time.
+         * @param expected The number of packages to wait for.
+         * @returns The publish step, and the highest number of packages that were publishing at the same time.
+         */
+        const createOverlap = (expected: number) => {
+            const state = { highest: 0 };
+            let publishing = 0;
+
+            const publish = async (): Promise<void> => {
+                publishing += 1;
+                state.highest = Math.max(state.highest, publishing);
+
+                await vi.waitUntil(() => state.highest >= expected, { timeout: 20_000 });
+                // Long enough for another package to get to its publish, if it were allowed to
+                await delay(1500);
+
+                publishing -= 1;
+            };
+
+            return { publish, state };
+        };
+
+        it("should release one package after the other by default", { timeout: 60_000 }, async () => {
+            expect.assertions(1);
+
+            const { run, steps } = recordRelease({ a: [], b: [], c: ["a"] }, {});
+
+            await run;
+
+            expect(steps).toStrictEqual([...getSteps("a"), ...getSteps("b"), ...getSteps("c")]);
+        });
+
+        it("should publish up to the given number of packages at the same time", { timeout: 60_000 }, async () => {
+            expect.assertions(3);
+
+            const { publish, state } = createOverlap(2);
+            const { origin, run, steps } = recordRelease({ a: [], b: [], c: [], d: [] }, { publishConcurrency: 2 }, publish);
+            const packages = await run;
+
+            expect(packages.map(({ name, result }) => [name, (result as ReleaseResultType).nextRelease?.version])).toStrictEqual([
+                ["a", "1.0.0"],
+                ["b", "1.0.0"],
+                ["c", "1.0.0"],
+                ["d", "1.0.0"],
+            ]);
+            expect(state.highest).toBe(2);
+
+            // Only the publish step overlaps
+            const otherSteps = steps.filter((step) => !step.includes("publish"));
+
+            expect([otherSteps.length, otherSteps.filter((_step, index) => index % 2 === 0).map((step) => `${step} done`), gitGetTags(origin)]).toStrictEqual([
+                16,
+                otherSteps.filter((_step, index) => index % 2 === 1),
+                ["a@1.0.0", "b@1.0.0", "c@1.0.0", "d@1.0.0"],
+            ]);
+        });
+
+        it("should publish local dependencies before their dependents", { timeout: 60_000 }, async () => {
+            expect.assertions(2);
+
+            const { publish } = createOverlap(2);
+            const { run, steps } = recordRelease({ a: [], b: [], c: ["a", "b"] }, { publishConcurrency: 3 }, publish);
+            const packages = await run;
+
+            expect(steps.indexOf("c: prepare")).toBeGreaterThan(Math.max(steps.indexOf("a: publish done"), steps.indexOf("b: publish done")));
+            expect(packages.find(({ name }) => name === "c")?.manifest.dependencies).toStrictEqual({ a: "1.0.0", b: "1.0.0" });
+        });
+
+        it("should finish running publishes when one fails, and release no more packages", { timeout: 60_000 }, async () => {
+            expect.assertions(3);
+
+            const { publish } = createOverlap(2);
+            const { origin, run, steps } = recordRelease({ a: [], b: [], c: [], d: ["a"] }, { publishConcurrency: 2 }, async (name) => {
+                if (name === "a") {
+                    // Fail while b is publishing
+                    await vi.waitUntil(() => steps.includes("b: publish"), { timeout: 20_000 });
+
+                    throw new Error("a failed to publish");
+                }
+
+                await Promise.race([publish(), delay(1500)]);
+            });
+
+            await expect(run).rejects.toThrow("a failed to publish");
+
+            expect(steps.filter((step) => step.startsWith("b: "))).toStrictEqual(getSteps("b"));
+            // Every package that is tagged was published, or at least tried to
+            expect(gitGetTags(origin)).toStrictEqual(["a@1.0.0", "b@1.0.0"]);
+        });
+
+        it("should mask secrets until the last package is released", { timeout: 60_000 }, async () => {
+            expect.assertions(2);
+
+            // eslint-disable-next-line @typescript-eslint/unbound-method, vitest/unbound-method
+            const { write } = process.stdout;
+            let output = "";
+
+            process.stdout.write = (chunk: string | Uint8Array) => {
+                output += String(chunk);
+
+                return true;
+            };
+
+            try {
+                const { run, steps } = recordRelease(
+                    { a: [], b: [] },
+                    { publishConcurrency: 2 },
+                    async (name) => {
+                        if (name !== "b") {
+                            return;
+                        }
+
+                        // a is released first, and takes its output hook with it
+                        await vi.waitUntil(() => steps.includes("a: success done"), { timeout: 20_000 });
+                        await delay(500);
+                        process.stdout.write("token of b: top-secret-token");
+                    },
+                    { NPM_TOKEN: "top-secret-token" },
+                );
+
+                await run;
+            } finally {
+                process.stdout.write = write;
+            }
+
+            expect(output).toContain("token of b: [secure]");
+            expect(output).not.toContain("top-secret-token");
+        });
+
+        it.each([0, -1, 1.5, NaN, "2"])("should throw if it is not a positive integer: %s", async (publishConcurrency) => {
+            expect.assertions(1);
+
+            await expect(recordRelease({ a: [] }, { publishConcurrency: publishConcurrency as number }).run).rejects.toThrow(
+                new TypeError("publishConcurrency: Must be a positive integer"),
+            );
         });
     });
 });

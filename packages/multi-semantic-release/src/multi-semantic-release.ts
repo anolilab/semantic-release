@@ -16,9 +16,11 @@ import getConfigMultiSemrel from "./get-config-multi-semrel";
 import getConfigSemantic from "./get-config-semantic";
 import getManifest from "./get-manifest";
 import logger from "./logger";
+import releasePackages from "./release-packages";
 import RescopedStream from "./rescoped-stream";
-import type { Flags, GlobalOptions, InputOptions, MultiContext, Package } from "./types";
+import type { Flags, GlobalOptions, InputOptions, MultiContext, Package, RunPublish } from "./types";
 import cleanPath from "./utils/clean-path";
+import keepOutputHooked from "./utils/keep-output-hooked";
 import normalizeRepoUrl from "./utils/normalize-repository-url";
 import { validate } from "./utils/validate";
 
@@ -105,19 +107,21 @@ const getPackage = async (
  * @param createInlinePlugin A function that creates an inline plugin.
  * @param multiContext Context object for the multirelease.
  * @param flags Argv flags.
+ * @param runPublish Runs the publish step of the package.
  * @returns Promise that resolves when done.
  * @internal
  */
 const releasePackage = async (
     package_: Package,
-    createInlinePlugin: (package_: Package) => Record<string, unknown>,
+    createInlinePlugin: (package_: Package, runPublish: RunPublish) => Record<string, unknown>,
     multiContext: MultiContext,
     flags: Flags,
+    runPublish: RunPublish,
 ): Promise<Package> => {
     const { dir, name, options: packageOptions } = package_;
     const { env, stderr, stdout } = multiContext;
 
-    const inlinePlugin = createInlinePlugin(package_);
+    const inlinePlugin = createInlinePlugin(package_, runPublish);
     const options: Options = { ...packageOptions, ...inlinePlugin };
 
     const tagFormatContext = {
@@ -232,6 +236,12 @@ const multiSemanticRelease = async (
         rootFiles: { ...configMultiSemrel.rootFiles, ...pickBy(flags.rootFiles, (option: unknown) => option !== undefined) },
     };
 
+    const { publishConcurrency = 1 } = mergedFlags;
+
+    if (!Number.isSafeInteger(publishConcurrency) || publishConcurrency < 1) {
+        throw new TypeError("publishConcurrency: Must be a positive integer");
+    }
+
     logger.config.stdio = [stderr, stdout];
     logger.config.level = mergedFlags.logLevel as string;
 
@@ -287,22 +297,22 @@ const multiSemanticRelease = async (
 
     (logger as { complete: (...args: unknown[]) => void }).complete(`Queued ${String(queue.length)} packages! Starting release...`);
 
-    const createInlinePlugin = createInlinePluginCreator(packages, multiContext, mergedFlags) as (package_: Package) => Record<string, unknown>;
-    // eslint-disable-next-line unicorn/no-array-reduce
-    const released: number = await queue.reduce(async (previousCount: Promise<number>, packageName: string) => {
-        const count = await previousCount;
-        const pkg: Package | undefined = packages.find(({ name }: Package) => name === packageName);
+    const createInlinePlugin = createInlinePluginCreator(packages, multiContext, mergedFlags) as (
+        package_: Package,
+        runPublish: RunPublish,
+    ) => Record<string, unknown>;
+    const queuedPackages = queue.map((packageName: string) => packages.find(({ name }: Package) => name === packageName)).filter((pkg) => pkg !== undefined);
+    const restoreOutput = publishConcurrency > 1 ? keepOutputHooked([process.stdout, process.stderr]) : undefined;
 
-        if (pkg) {
-            const { result } = await releasePackage(pkg, createInlinePlugin, multiContext, mergedFlags);
+    try {
+        await releasePackages(queuedPackages, publishConcurrency, async (pkg, runPublish) => {
+            await releasePackage(pkg, createInlinePlugin, multiContext, mergedFlags, runPublish);
+        });
+    } finally {
+        restoreOutput?.();
+    }
 
-            if (result) {
-                return count + 1;
-            }
-        }
-
-        return count;
-    }, Promise.resolve(0));
+    const released = queuedPackages.filter(({ result }) => result).length;
 
     (logger as { complete: (...args: unknown[]) => void }).complete(`Released ${String(released)} of ${String(queue.length)} packages, semantically!`);
 
