@@ -360,7 +360,7 @@ Before you increase it, check that:
 
 - your registry accepts that many requests. The npm registry may rate-limit you, so start with a small number there.
 - your publish plugins and lifecycle scripts (e.g. `prepack`) stay within their package. The next package is already prepared and committed while they run, so they must not change the Git repository or files of other packages.
-- all packages use the same registry and credentials if the plugin shares one `.npmrc` between them. `@semantic-release/npm` always does, `@anolilab/semantic-release-pnpm` does if `NPM_CONFIG_USERCONFIG` is set. The credentials written for the next package would otherwise replace those of a package that is still publishing. This includes the per-package tokens `@anolilab/semantic-release-pnpm` gets for trusted publishing.
+- all packages use the same registry and credentials if the plugin shares one `.npmrc` between them. `@semantic-release/npm` always does, `@anolilab/semantic-release-pnpm` does if `NPM_CONFIG_USERCONFIG` is set (a warning is logged then). The credentials written for the next package would otherwise replace those of a package that is still publishing. This includes the per-package tokens `@anolilab/semantic-release-pnpm` gets for trusted publishing.
 
 ### Examples
 

@@ -2185,7 +2185,7 @@ catalog:
          * @param flags The flags to pass to multi-semantic-release.
          * @param onPublish Runs as the publish step of a package.
          * @param env The environment variables of the run.
-         * @returns The recorded steps, the tags on the remote and the promise of the run.
+         * @returns The remote, the captured output, the recorded steps and the promise of the run.
          */
         const recordRelease = (
             packages: Record<string, string[]>,
@@ -2213,6 +2213,7 @@ catalog:
 
             gitPush(cwd);
 
+            const output = new WritableStreamBuffer();
             const steps: string[] = [];
             const record =
                 (step: string, run: (name: string) => Promise<void> = async () => {}) =>
@@ -2235,13 +2236,13 @@ catalog:
                 {
                     cwd,
                     env,
-                    stderr: new WritableStreamBuffer() as unknown as NodeJS.WriteStream,
-                    stdout: new WritableStreamBuffer() as unknown as NodeJS.WriteStream,
+                    stderr: output as unknown as NodeJS.WriteStream,
+                    stdout: output as unknown as NodeJS.WriteStream,
                 },
                 flags,
             );
 
-            return { origin: fileURLToPath(origin), run, steps };
+            return { origin: fileURLToPath(origin), output, run, steps };
         };
 
         const getSteps = (name: string): string[] => ["prepare", "publish", "success"].flatMap((step) => [`${name}: ${step}`, `${name}: ${step} done`]);
@@ -2374,6 +2375,23 @@ catalog:
 
             expect(output).toContain("token of b: [secure]");
             expect(output).not.toContain("top-secret-token");
+        });
+
+        it.each([
+            ["warn", 2, { NPM_CONFIG_USERCONFIG: "/home/user/.npmrc" }, true],
+            ["not warn without a shared .npmrc", 2, {}, false],
+            ["not warn without parallel publishes", 1, { NPM_CONFIG_USERCONFIG: "/home/user/.npmrc" }, false],
+        ])("should %s about a .npmrc shared by parallel publishes", { timeout: 60_000 }, async (_title, publishConcurrency, env, isWarning) => {
+            expect.assertions(2);
+
+            const { output, run } = recordRelease({ a: [] }, { publishConcurrency }, undefined, env);
+
+            await run;
+
+            const out = String(output.getContentsAsString("utf8"));
+
+            expect(out).toContain("Released 1 of 1 packages, semantically!");
+            expect(out.includes("NPM_CONFIG_USERCONFIG is set, so packages may share one .npmrc")).toBe(isWarning);
         });
 
         it.each([0, -1, 1.5, NaN, "2"])("should throw if it is not a positive integer: %s", async (publishConcurrency) => {

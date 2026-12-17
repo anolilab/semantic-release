@@ -264,6 +264,13 @@ const multiSemanticRelease = async (
         (logger as { info: (...args: unknown[]) => void }).info(`flags: ${JSON.stringify(mergedFlags, null, 2)}`);
     }
 
+    if (publishConcurrency > 1 && environment.NPM_CONFIG_USERCONFIG) {
+        (logger as { warn: (...args: unknown[]) => void }).warn(
+            "NPM_CONFIG_USERCONFIG is set, so packages may share one .npmrc while they publish in parallel. " +
+                "Set publishConcurrency to 1 if they don't all use the same registry and credentials.",
+        );
+    }
+
     const globalOptions: GlobalOptions = await getConfig(cwd);
     const multiContext: MultiContext = { cwd, env: environment, globalOptions, inputOptions, stderr, stdout };
     const { packages: allPackages, queue } = await topo({
