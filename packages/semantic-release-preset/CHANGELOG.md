@@ -1,3 +1,10 @@
+## @anolilab/semantic-release-preset [13.4.42](https://github.com/anolilab/semantic-release/compare/@anolilab/semantic-release-preset@13.4.41...@anolilab/semantic-release-preset@13.4.42) (2026-12-17)
+
+
+### Dependencies
+
+* **@semantic-release/github:** 12.0.10 → 12.0.11
+
 ## @anolilab/semantic-release-preset [13.4.41](https://github.com/anolilab/semantic-release/compare/@anolilab/semantic-release-preset@13.4.40...@anolilab/semantic-release-preset@13.4.41) (2026-12-16)
 
 
