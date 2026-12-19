@@ -16,8 +16,8 @@ catalogs:
   build:
     esbuild: 0.28.2
   cli:
-    '@anolilab/semantic-release-clean-package-json': 5.5.28
-    '@anolilab/semantic-release-pnpm': 8.1.36
+    '@anolilab/semantic-release-clean-package-json': 5.5.29
+    '@anolilab/semantic-release-pnpm': 8.1.37
     '@sebbo2002/semantic-release-jsr': 4.0.2
     '@semantic-release/changelog': ^7.0.0
     '@semantic-release/commit-analyzer': 13.0.1
@@ -53,7 +53,7 @@ catalogs:
     cosmiconfig: 10.0.1
   lint:
     '@anolilab/commitlint-config': 11.0.0
-    '@anolilab/eslint-config': 31.0.0
+    '@anolilab/eslint-config': 31.0.3
     '@anolilab/lint-staged-config': 14.0.0
     '@anolilab/prettier-config': 11.0.0
     '@anolilab/textlint-config': 14.0.0
