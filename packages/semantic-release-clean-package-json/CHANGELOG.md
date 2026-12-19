@@ -1,3 +1,11 @@
+## @anolilab/semantic-release-clean-package-json [5.5.31](https://github.com/anolilab/semantic-release/compare/@anolilab/semantic-release-clean-package-json@5.5.30...@anolilab/semantic-release-clean-package-json@5.5.31) (2026-12-19)
+
+
+### Dependencies
+
+* **@anolilab/semantic-release-pnpm:** upgraded to 8.1.39
+* **@visulima/fs:** ^7.0.0 → ^7.0.3
+
 ## @anolilab/semantic-release-clean-package-json [5.5.30](https://github.com/anolilab/semantic-release/compare/@anolilab/semantic-release-clean-package-json@5.5.29...@anolilab/semantic-release-clean-package-json@5.5.30) (2026-12-16)
 
 ### Bug Fixes
