@@ -1,3 +1,12 @@
+## @anolilab/multi-semantic-release [4.6.7](https://github.com/anolilab/semantic-release/compare/@anolilab/multi-semantic-release@4.6.6...@anolilab/multi-semantic-release@4.6.7) (2026-12-19)
+
+
+### Dependencies
+
+* **@anolilab/semantic-release-clean-package-json:** upgraded to 5.5.31
+* **@anolilab/semantic-release-pnpm:** upgraded to 8.1.39
+* **@visulima/fs:** ^7.0.0 → ^7.0.3
+
 ## @anolilab/multi-semantic-release [4.6.6](https://github.com/anolilab/semantic-release/compare/@anolilab/multi-semantic-release@4.6.5...@anolilab/multi-semantic-release@4.6.6) (2026-12-16)
 
 ### Performance Improvements
