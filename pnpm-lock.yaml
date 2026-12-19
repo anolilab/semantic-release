@@ -479,7 +479,7 @@ catalogs:
 overrides:
   browserslist@<=4.28.6: '>=4.29.5'
   '@typescript-eslint/utils@<8.67.0': 8.72.1
-  '@visulima/fs': ^7.0.0
+  '@visulima/fs': ^7.0.3
   '@visulima/package': 5.0.43
   '@grpc/grpc-js@>=1.12.0 <1.12.7': '>=1.14.7'
   '@hono/node-server': '>=2.1.6'
@@ -611,8 +611,8 @@ importers:
         specifier: catalog:lint
         version: 13.1.0
       '@visulima/fs':
-        specifier: ^7.0.0
-        version: 7.0.0(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
+        specifier: ^7.0.3
+        version: 7.0.3(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
       audit-ci:
         specifier: catalog:prod
         version: 7.1.0
@@ -680,8 +680,8 @@ importers:
         specifier: catalog:prod
         version: 1.14.1
       '@visulima/fs':
-        specifier: ^7.0.0
-        version: 7.0.0(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
+        specifier: ^7.0.3
+        version: 7.0.3(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
       '@visulima/path':
         specifier: catalog:node
         version: 3.1.0
@@ -886,8 +886,8 @@ importers:
         specifier: catalog:types
         version: 26.6.6
       '@visulima/fs':
-        specifier: ^7.0.0
-        version: 7.0.0(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
+        specifier: ^7.0.3
+        version: 7.0.3(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
       '@visulima/packem':
         specifier: catalog:dev
         version: 2.1.0(686381f58671cb5ee590ca187ae18ecc)
@@ -955,8 +955,8 @@ importers:
         specifier: catalog:cli
         version: 4.0.0
       '@visulima/fs':
-        specifier: ^7.0.0
-        version: 7.0.0(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
+        specifier: ^7.0.3
+        version: 7.0.3(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
       '@visulima/path':
         specifier: catalog:node
         version: 3.1.0
@@ -1058,8 +1058,8 @@ importers:
         specifier: catalog:cli
         version: 4.0.0
       '@visulima/fs':
-        specifier: ^7.0.0
-        version: 7.0.0(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
+        specifier: ^7.0.3
+        version: 7.0.3(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
       '@visulima/package':
         specifier: 5.0.43
         version: 5.0.43(ini@7.0.0)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
@@ -3741,8 +3741,8 @@ packages:
     resolution: {integrity: sha512-91WavXZKn62fN5nUbG4EQLqp4NMcxsgQPIQafudtkuyVV7Q7QmWIsg/EVKmYmufOYviEFKG8dXIp50X3/qwmtA==}
     engines: {node: ^22.14.0 || >=24.10.0}
 
-  '@visulima/fs@7.0.0':
-    resolution: {integrity: sha512-6XPkHW+d4t8jZjXl7a9r7DjvoMPjbzVbQVklmHQmvDYaSAYX5jEpBrAL4ZpuS9voSw2Mfzj8cccaZuGcMZYkyA==}
+  '@visulima/fs@7.0.3':
+    resolution: {integrity: sha512-G6g1xPiLenilFA5npS9HhY58yVI9wFNCiCNlnjmU73+/K9gH5GuDRNNEz4vIa1bqHjl8hm4EX90KBlo2k6eyXw==}
     engines: {node: ^22.14.0 || >=24.10.0}
     os: [darwin, linux, win32]
     peerDependencies:
@@ -3944,6 +3944,11 @@ packages:
 
   '@visulima/path@5.0.0':
     resolution: {integrity: sha512-4OBtMLJYmAWPHMxqpC2yijvdq1DLyX8aiG5H/qQLBHaeh7H2vCDGamXGA3hi9zvcA7NULAXpgLjQIHHgt5p1eQ==}
+    engines: {node: ^22.14.0 || >=24.10.0}
+    os: [darwin, linux, win32]
+
+  '@visulima/path@5.0.1':
+    resolution: {integrity: sha512-SkjjMmf3gwWuFrNZH/WEwxJ/WrlU3R2R9lRuRO4eDqHo6bXqM6OYakK2VNocLM5i3RkSwNMs/VZKg5F5RwnJZg==}
     engines: {node: ^22.14.0 || >=24.10.0}
     os: [darwin, linux, win32]
 
@@ -9854,7 +9859,7 @@ snapshots:
       '@stylistic/eslint-plugin-ts': 4.4.1(eslint@10.14.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
       '@typescript-eslint/parser': 8.72.0(eslint@10.14.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
       '@typescript-eslint/types': 8.72.0
-      '@visulima/fs': 7.0.0(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
+      '@visulima/fs': 7.0.3(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
       '@visulima/package': 5.0.43(ini@7.0.0)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
       '@visulima/tsconfig': 3.2.38(ini@7.0.0)(json5@2.2.3)(smol-toml@1.9.0)
       '@vitest/eslint-plugin': 1.6.27(@typescript-eslint/eslint-plugin@8.72.0(@typescript-eslint/parser@8.72.0(eslint@10.14.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@10.14.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@10.14.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)(vitest@4.1.12)
@@ -9917,7 +9922,7 @@ snapshots:
 
   '@anolilab/lint-staged-config@14.0.0(husky@9.1.7)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(lint-staged@17.6.0)(prettier@3.9.10)(secretlint@13.1.0(supports-color@10.2.2))(smol-toml@1.9.0)(vitest@4.1.12)':
     dependencies:
-      '@visulima/fs': 7.0.0(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
+      '@visulima/fs': 7.0.3(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
       '@visulima/package': 5.0.43(ini@7.0.0)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
       husky: 9.1.7
       shell-quote: 1.12.0
@@ -12288,9 +12293,9 @@ snapshots:
 
   '@visulima/find-cache-dir@3.0.1': {}
 
-  '@visulima/fs@7.0.0(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)':
+  '@visulima/fs@7.0.3(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)':
     dependencies:
-      '@visulima/path': 5.0.0
+      '@visulima/path': 5.0.1
     optionalDependencies:
       '@visulima/yaml': 1.0.0
       ini: 7.0.0
@@ -12305,7 +12310,7 @@ snapshots:
   '@visulima/package@5.0.43(ini@7.0.0)(jsonc-parser@3.3.1)(smol-toml@1.9.0)':
     dependencies:
       '@antfu/install-pkg': 2.1.0
-      '@visulima/fs': 7.0.0(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
+      '@visulima/fs': 7.0.3(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
       '@visulima/path': 4.0.0
       '@visulima/yaml': 1.0.0
       json5: 2.2.3
@@ -12328,7 +12333,7 @@ snapshots:
       '@rollup/pluginutils': 5.4.0(rollup@4.71.1)
       '@swc/types': 0.1.28
       '@visulima/find-cache-dir': 3.0.1
-      '@visulima/fs': 7.0.0(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
+      '@visulima/fs': 7.0.3(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
       '@visulima/package': 5.0.43(ini@7.0.0)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
       '@visulima/packem-share': 1.0.1(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(rollup@4.71.1)(smol-toml@1.9.0)
       '@visulima/path': 4.0.0
@@ -12362,7 +12367,7 @@ snapshots:
   '@visulima/packem-share@1.0.1(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(rollup@4.71.1)(smol-toml@1.9.0)':
     dependencies:
       '@visulima/colorize': 2.1.1
-      '@visulima/fs': 7.0.0(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
+      '@visulima/fs': 7.0.3(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
       '@visulima/package': 5.0.43(ini@7.0.0)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
       '@visulima/path': 4.0.0
       rollup: 4.71.1
@@ -12457,6 +12462,8 @@ snapshots:
 
   '@visulima/path@5.0.0': {}
 
+  '@visulima/path@5.0.1': {}
+
   '@visulima/rollup-plugin-css@1.0.1(@csstools/css-parser-algorithms@4.0.2(@csstools/css-tokenizer@4.0.2))(@csstools/css-tokenizer@4.0.2)(@csstools/postcss-slow-plugins@3.0.0(postcss@8.5.35))(@visulima/css-style-inject@1.0.1)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(lightningcss@1.33.0)(postcss@8.5.35)(rollup@4.71.1)(smol-toml@1.9.0)':
     dependencies:
       '@csstools/css-parser-algorithms': 4.0.2(@csstools/css-tokenizer@4.0.2)
@@ -12464,7 +12471,7 @@ snapshots:
       '@csstools/postcss-slow-plugins': 3.0.0(postcss@8.5.35)
       '@rollup/pluginutils': 5.4.0(rollup@4.71.1)
       '@visulima/css-style-inject': 1.0.1
-      '@visulima/fs': 7.0.0(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
+      '@visulima/fs': 7.0.3(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
       '@visulima/package': 5.0.43(ini@7.0.0)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
       '@visulima/packem-share': 1.0.1(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(rollup@4.71.1)(smol-toml@1.9.0)
       '@visulima/path': 4.0.0
@@ -12510,7 +12517,7 @@ snapshots:
 
   '@visulima/tsconfig@3.2.12(ini@7.0.0)(json5@2.2.3)(smol-toml@1.9.0)':
     dependencies:
-      '@visulima/fs': 7.0.0(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
+      '@visulima/fs': 7.0.3(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
       '@visulima/path': 4.0.0
       jsonc-parser: 3.3.1
       resolve-pkg-maps: 1.0.0
@@ -12522,7 +12529,7 @@ snapshots:
 
   '@visulima/tsconfig@3.2.38(ini@7.0.0)(json5@2.2.3)(smol-toml@1.9.0)':
     dependencies:
-      '@visulima/fs': 7.0.0(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
+      '@visulima/fs': 7.0.3(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
       '@visulima/path': 5.0.0
       jsonc-parser: 3.3.1
       resolve-pkg-maps: 1.0.0
