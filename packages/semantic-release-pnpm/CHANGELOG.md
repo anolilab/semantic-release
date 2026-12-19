@@ -1,3 +1,10 @@
+## @anolilab/semantic-release-pnpm [8.1.39](https://github.com/anolilab/semantic-release/compare/@anolilab/semantic-release-pnpm@8.1.38...@anolilab/semantic-release-pnpm@8.1.39) (2026-12-19)
+
+
+### Dependencies
+
+* **@visulima/fs:** ^7.0.0 → ^7.0.3
+
 ## @anolilab/semantic-release-pnpm [8.1.38](https://github.com/anolilab/semantic-release/compare/@anolilab/semantic-release-pnpm@8.1.37...@anolilab/semantic-release-pnpm@8.1.38) (2026-12-16)
 
 ### Bug Fixes
