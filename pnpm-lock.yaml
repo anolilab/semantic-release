@@ -569,11 +569,11 @@ overrides:
   undici@>=7.0.0 <7.24.0: '>=8.12.3'
   undici@>=7.17.0 <7.24.0: '>=8.12.3'
   uuid@<14.0.0: '>=14.0.3'
-  vite@>=7.0.0 <=7.3.1: '>=8.3.5'
-  vite@>=8.3.0 <8.3.7: '>=8.3.7 <8.4.0'
-  vite@>=7.1.0 <=7.1.10: '>=8.3.5'
-  vite@>=7.1.0 <=7.3.1: '>=8.3.5'
-  vite@>=8.0.0 <8.0.16: '>=8.3.5'
+  vite@>=7.0.0 <=7.3.1: '>=8.4.4'
+  vite@>=8.3.0 <8.3.7: '>=8.3.7 <8.5.0'
+  vite@>=7.1.0 <=7.1.10: '>=8.4.4'
+  vite@>=7.1.0 <=7.3.1: '>=8.4.4'
+  vite@>=8.0.0 <8.0.16: '>=8.4.4'
   yaml@>=2.0.0 <2.8.3: '>=2.9.1'
   katex@>=0.11.0 <0.18.2: ^0.19.1
   undici@>=7.0.0 <7.29.1: ^7.30.1
@@ -4122,7 +4122,7 @@ packages:
     resolution: {integrity: sha512-fKShNpKZzupWZuY0z7egydvL0sqW4INEZBEExMBMAa6izlENEVHwoXgdaTCaBZ5fwlr4xf2o1wXC83n9RpO+NA==}
     peerDependencies:
       msw: ^2.4.9
-      vite: '>=8.3.7 <8.4.0'
+      vite: '>=8.3.7 <8.5.0'
     peerDependenciesMeta:
       msw:
         optional: true
@@ -8475,7 +8475,7 @@ packages:
     engines: {node: '>=20.20.0'}
     peerDependencies:
       rollup: '>=4.71.1'
-      vite: '>=8.3.5'
+      vite: '>=8.4.4'
     peerDependenciesMeta:
       rollup:
         optional: true
@@ -9606,7 +9606,7 @@ packages:
       '@vitest/ui': 4.1.12
       happy-dom: '*'
       jsdom: '*'
-      vite: '>=8.3.7 <8.4.0'
+      vite: '>=8.3.7 <8.5.0'
     peerDependenciesMeta:
       '@edge-runtime/vm':
         optional: true
