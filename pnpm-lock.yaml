@@ -225,8 +225,8 @@ catalogs:
       version: 3.0.2
   dev:
     '@ckeditor/typedoc-plugins':
-      specifier: 63.1.5
-      version: 63.1.5
+      specifier: 64.0.0
+      version: 64.0.0
     '@visulima/packem':
       specifier: 3.0.1
       version: 3.0.1
@@ -784,7 +784,7 @@ importers:
         version: 17.0.35
       '@visulima/packem':
         specifier: catalog:dev
-        version: 3.0.1(300e47af35daae22c6d8a8a7c096a378)
+        version: 3.0.1(a6125d175c40f5ee8b0d61183131ab27)
       '@visulima/pail':
         specifier: catalog:dev
         version: 4.1.1
@@ -857,7 +857,7 @@ importers:
         version: 11.0.0(prettier@3.10.3)
       '@ckeditor/typedoc-plugins':
         specifier: catalog:dev
-        version: 63.1.5(typedoc@0.28.20(typescript@6.0.3))
+        version: 64.0.0(typedoc@0.28.20(typescript@6.0.3))
       '@secretlint/secretlint-rule-preset-recommend':
         specifier: catalog:lint
         version: 13.1.0
@@ -890,7 +890,7 @@ importers:
         version: 7.0.3(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
       '@visulima/packem':
         specifier: catalog:dev
-        version: 3.0.1(300e47af35daae22c6d8a8a7c096a378)
+        version: 3.0.1(a6125d175c40f5ee8b0d61183131ab27)
       '@visulima/pail':
         specifier: catalog:dev
         version: 4.1.1
@@ -1005,7 +1005,7 @@ importers:
         version: 3.0.3
       '@visulima/packem':
         specifier: catalog:dev
-        version: 3.0.1(300e47af35daae22c6d8a8a7c096a378)
+        version: 3.0.1(a6125d175c40f5ee8b0d61183131ab27)
       '@visulima/pail':
         specifier: catalog:dev
         version: 4.1.1
@@ -1144,7 +1144,7 @@ importers:
         version: 3.0.8
       '@visulima/packem':
         specifier: catalog:dev
-        version: 3.0.1(300e47af35daae22c6d8a8a7c096a378)
+        version: 3.0.1(a6125d175c40f5ee8b0d61183131ab27)
       '@visulima/pail':
         specifier: catalog:dev
         version: 4.1.1
@@ -1552,8 +1552,8 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@ckeditor/typedoc-plugins@63.1.5':
-    resolution: {integrity: sha512-uwoE8U6mtGb0hpraXOdCKxp23MDrGR1Una/vgyoZ5T4l6f3mjiQ9elDi2S/NzuG9K2Vad9+z+k2kTeWMYFj4MA==}
+  '@ckeditor/typedoc-plugins@64.0.0':
+    resolution: {integrity: sha512-p5OtX2YGq6uNuR5qTj/9aQGC5UzTzFP6+M2KTRpPypC12B7GuvBv4LVH/Sck1AiB+P/EPiH5huNdrFyGxgKmuQ==}
     engines: {node: '>=26.10.0', npm: '>=5.7.1'}
     peerDependencies:
       typedoc: ^0.28.20
@@ -10125,7 +10125,7 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@ckeditor/typedoc-plugins@63.1.5(typedoc@0.28.20(typescript@6.0.3))':
+  '@ckeditor/typedoc-plugins@64.0.0(typedoc@0.28.20(typescript@6.0.3))':
     dependencies:
       typedoc: 0.28.20(typescript@6.0.3)
       upath: 2.0.1
@@ -12465,7 +12465,7 @@ snapshots:
       - jsonc-parser
       - smol-toml
 
-  '@visulima/packem@3.0.1(300e47af35daae22c6d8a8a7c096a378)':
+  '@visulima/packem@3.0.1(a6125d175c40f5ee8b0d61183131ab27)':
     dependencies:
       '@antfu/install-pkg': 2.1.0
       '@babel/core': 8.0.7
@@ -12500,7 +12500,7 @@ snapshots:
       tinyexec: 1.3.1
       workerpool: 10.0.3
     optionalDependencies:
-      '@ckeditor/typedoc-plugins': 63.1.5(typedoc@0.28.20(typescript@6.0.3))
+      '@ckeditor/typedoc-plugins': 64.0.0(typedoc@0.28.20(typescript@6.0.3))
       esbuild: 0.28.2
       lightningcss: 1.33.0
       postcss: 8.5.35
