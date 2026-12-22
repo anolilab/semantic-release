@@ -732,8 +732,8 @@ importers:
         specifier: 5.5.31
         version: link:../semantic-release-clean-package-json
       '@anolilab/semantic-release-pnpm':
-        specifier: 8.1.39
-        version: 8.1.39(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)(supports-color@10.2.2)
+        specifier: 8.1.40
+        version: link:../semantic-release-pnpm
       '@sebbo2002/semantic-release-jsr':
         specifier: catalog:cli
         version: 4.0.3
