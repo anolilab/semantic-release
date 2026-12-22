@@ -733,7 +733,7 @@ importers:
         version: link:../semantic-release-clean-package-json
       '@anolilab/semantic-release-pnpm':
         specifier: 8.1.39
-        version: link:../semantic-release-pnpm
+        version: 8.1.39(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)(supports-color@10.2.2)
       '@sebbo2002/semantic-release-jsr':
         specifier: catalog:cli
         version: 4.0.2
@@ -975,7 +975,7 @@ importers:
         version: 11.0.0(prettier@3.9.10)
       '@anolilab/semantic-release-pnpm':
         specifier: 8.1.39
-        version: link:../semantic-release-pnpm
+        version: 8.1.39(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)(supports-color@10.2.2)
       '@secretlint/secretlint-rule-preset-recommend':
         specifier: catalog:lint
         version: 13.1.0
@@ -1246,7 +1246,7 @@ importers:
         specifier: catalog:lint
         version: 11.0.0(prettier@3.9.10)
       '@anolilab/semantic-release-pnpm':
-        specifier: 8.1.39
+        specifier: 8.1.40
         version: link:../semantic-release-pnpm
       '@secretlint/secretlint-rule-preset-recommend':
         specifier: catalog:lint
@@ -1423,6 +1423,14 @@ packages:
     hasBin: true
     peerDependencies:
       prettier: 3.9.10
+
+  '@anolilab/rc@4.0.10':
+    resolution: {integrity: sha512-Q49MZwXkhcVFRsmF02ugOCa7eBnt6kCCk+6aUlcWo0Tz/t6HbvGffVihHKYYR2n8ErncLF1XGFPoNQIPJvICcw==}
+    engines: {node: ^22.14.0 || >=24.10.0}
+
+  '@anolilab/semantic-release-pnpm@8.1.39':
+    resolution: {integrity: sha512-JmxehIZlGLdfsrMvSypqyDyzYuBQyrJJLPRg5mEdbxNMMnKmBjiF2WzLMnSDHKVCOIcnsXg+P33rcscAFtp8mQ==}
+    engines: {node: ^22.14.0 || >=24.10.0}
 
   '@anolilab/textlint-config@14.0.0':
     resolution: {integrity: sha512-v1hI8eXTmD9xh0L1/XajNrt9JLDhL8b3sFbGRWwmFQuy1b9zdMv4MVObkMj5biSVLd9Get6OY3Sun1NHQn5QjA==}
@@ -9844,6 +9852,34 @@ snapshots:
   '@anolilab/prettier-config@11.0.0(prettier@3.9.10)':
     dependencies:
       prettier: 3.9.10
+
+  '@anolilab/rc@4.0.10':
+    dependencies:
+      ini: 7.0.0
+      ts-deepmerge: 8.0.0
+
+  '@anolilab/semantic-release-pnpm@8.1.39(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)(supports-color@10.2.2)':
+    dependencies:
+      '@actions/core': 3.0.1
+      '@anolilab/rc': 4.0.10
+      '@semantic-release/error': 4.0.0
+      '@visulima/fs': 7.0.3(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
+      '@visulima/package': 5.0.43(ini@7.0.0)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
+      '@visulima/path': 3.1.0
+      debug: 4.4.3(supports-color@10.2.2)
+      detect-indent: 7.0.2
+      env-ci: 11.2.0
+      execa: 10.2.1
+      ini: 7.0.0
+      normalize-url: 9.0.1
+      registry-auth-token: 5.1.1
+      semver: 7.8.6
+    transitivePeerDependencies:
+      - '@visulima/yaml'
+      - json5
+      - jsonc-parser
+      - smol-toml
+      - supports-color
 
   '@anolilab/textlint-config@14.0.0(supports-color@10.2.2)(textlint@15.8.0(supports-color@10.2.2))':
     dependencies:
