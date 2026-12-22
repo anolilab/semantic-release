@@ -311,8 +311,8 @@ catalogs:
       specifier: 17.6.0
       version: 17.6.0
     prettier:
-      specifier: 3.9.10
-      version: 3.9.10
+      specifier: 3.10.3
+      version: 3.10.3
     publint:
       specifier: 0.3.25
       version: 0.3.25
@@ -588,10 +588,10 @@ importers:
         version: 11.0.0(@commitlint/cli@21.2.4(conventional-commits-parser@7.1.3)(typescript@6.0.3))(@types/node@26.6.12)(conventional-commits-parser@7.1.3)(typescript@6.0.3)
       '@anolilab/lint-staged-config':
         specifier: catalog:lint
-        version: 14.0.0(husky@9.1.7)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(lint-staged@17.6.0)(prettier@3.9.10)(secretlint@13.1.0(supports-color@10.2.2))(smol-toml@1.9.0)(vitest@4.1.12)
+        version: 14.0.0(husky@9.1.7)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(lint-staged@17.6.0)(prettier@3.10.3)(secretlint@13.1.0(supports-color@10.2.2))(smol-toml@1.9.0)(vitest@4.1.12)
       '@anolilab/prettier-config':
         specifier: catalog:lint
-        version: 11.0.0(prettier@3.9.10)
+        version: 11.0.0(prettier@3.10.3)
       '@anolilab/textlint-config':
         specifier: catalog:lint
         version: 14.0.0(supports-color@10.2.2)(textlint@15.8.0(supports-color@10.2.2))
@@ -648,7 +648,7 @@ importers:
         version: 4.0.5(@types/node@26.6.12)
       prettier:
         specifier: catalog:lint
-        version: 3.9.10
+        version: 3.10.3
       publint:
         specifier: catalog:lint
         version: 0.3.25
@@ -727,7 +727,7 @@ importers:
         version: 31.0.0(@typescript-eslint/eslint-plugin@8.72.0(@typescript-eslint/parser@8.72.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(@typescript-eslint/utils@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint-plugin-you-dont-need-lodash-underscore@6.14.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)(supports-color@10.2.2)(typescript@6.0.3)(vitest@4.1.12)
       '@anolilab/prettier-config':
         specifier: catalog:lint
-        version: 11.0.0(prettier@3.9.10)
+        version: 11.0.0(prettier@3.10.3)
       '@anolilab/semantic-release-clean-package-json':
         specifier: 5.5.31
         version: link:../semantic-release-clean-package-json
@@ -814,7 +814,7 @@ importers:
         version: 4.0.0
       prettier:
         specifier: catalog:lint
-        version: 3.9.10
+        version: 3.10.3
       publint:
         specifier: catalog:lint
         version: 0.3.25
@@ -854,7 +854,7 @@ importers:
         version: 31.0.0(@typescript-eslint/eslint-plugin@8.72.0(@typescript-eslint/parser@8.72.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(@typescript-eslint/utils@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint-plugin-you-dont-need-lodash-underscore@6.14.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)(supports-color@10.2.2)(typescript@6.0.3)(vitest@4.1.12)
       '@anolilab/prettier-config':
         specifier: catalog:lint
-        version: 11.0.0(prettier@3.9.10)
+        version: 11.0.0(prettier@3.10.3)
       '@ckeditor/typedoc-plugins':
         specifier: catalog:dev
         version: 63.1.5(typedoc@0.28.20(typescript@6.0.3))
@@ -917,7 +917,7 @@ importers:
         version: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
       prettier:
         specifier: catalog:lint
-        version: 3.9.10
+        version: 3.10.3
       rimraf:
         specifier: catalog:node
         version: 6.1.3
@@ -972,7 +972,7 @@ importers:
         version: 31.0.0(@typescript-eslint/eslint-plugin@8.72.0(@typescript-eslint/parser@8.72.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(@typescript-eslint/utils@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint-plugin-you-dont-need-lodash-underscore@6.14.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)(supports-color@10.2.2)(typescript@6.0.3)(vitest@4.1.12)
       '@anolilab/prettier-config':
         specifier: catalog:lint
-        version: 11.0.0(prettier@3.9.10)
+        version: 11.0.0(prettier@3.10.3)
       '@anolilab/semantic-release-pnpm':
         specifier: 8.1.39
         version: 8.1.39(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)(supports-color@10.2.2)
@@ -1023,7 +1023,7 @@ importers:
         version: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
       prettier:
         specifier: catalog:lint
-        version: 3.9.10
+        version: 3.10.3
       rimraf:
         specifier: catalog:node
         version: 6.1.3
@@ -1096,7 +1096,7 @@ importers:
         version: 31.0.0(@typescript-eslint/eslint-plugin@8.72.0(@typescript-eslint/parser@8.72.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(@typescript-eslint/utils@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint-plugin-you-dont-need-lodash-underscore@6.14.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)(supports-color@10.2.2)(typescript@6.0.3)(vitest@4.1.12)
       '@anolilab/prettier-config':
         specifier: catalog:lint
-        version: 11.0.0(prettier@3.9.10)
+        version: 11.0.0(prettier@3.10.3)
       '@secretlint/secretlint-rule-preset-recommend':
         specifier: catalog:lint
         version: 13.1.0
@@ -1180,7 +1180,7 @@ importers:
         version: 9.0.0
       prettier:
         specifier: catalog:lint
-        version: 3.9.10
+        version: 3.10.3
       rimraf:
         specifier: catalog:node
         version: 6.1.3
@@ -1244,7 +1244,7 @@ importers:
         version: 31.0.0(@typescript-eslint/eslint-plugin@8.72.0(@typescript-eslint/parser@8.72.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(@typescript-eslint/utils@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint-plugin-you-dont-need-lodash-underscore@6.14.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)(supports-color@10.2.2)(typescript@6.0.3)(vitest@4.1.12)
       '@anolilab/prettier-config':
         specifier: catalog:lint
-        version: 11.0.0(prettier@3.9.10)
+        version: 11.0.0(prettier@3.10.3)
       '@anolilab/semantic-release-pnpm':
         specifier: 8.1.40
         version: link:../semantic-release-pnpm
@@ -1259,7 +1259,7 @@ importers:
         version: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
       prettier:
         specifier: catalog:lint
-        version: 3.9.10
+        version: 3.10.3
       rimraf:
         specifier: catalog:node
         version: 6.1.3
@@ -8028,8 +8028,8 @@ packages:
     resolution: {integrity: sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g==}
     engines: {node: '>= 0.8.0'}
 
-  prettier@3.9.10:
-    resolution: {integrity: sha512-skGHTH1Yb9QvaTC4hWnRTzEYtCpApF0UMBPz+t/0ZPzP8ihefo/btKd+QA7pUE0fEwA1SbS/NmhyEcstdXOIdA==}
+  prettier@3.10.3:
+    resolution: {integrity: sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -9830,7 +9830,7 @@ snapshots:
       - tsrs
       - vitest
 
-  '@anolilab/lint-staged-config@14.0.0(husky@9.1.7)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(lint-staged@17.6.0)(prettier@3.9.10)(secretlint@13.1.0(supports-color@10.2.2))(smol-toml@1.9.0)(vitest@4.1.12)':
+  '@anolilab/lint-staged-config@14.0.0(husky@9.1.7)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(lint-staged@17.6.0)(prettier@3.10.3)(secretlint@13.1.0(supports-color@10.2.2))(smol-toml@1.9.0)(vitest@4.1.12)':
     dependencies:
       '@visulima/fs': 7.0.3(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
       '@visulima/package': 5.0.43(ini@7.0.0)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
@@ -9839,7 +9839,7 @@ snapshots:
       type-fest: 5.10.0
     optionalDependencies:
       lint-staged: 17.6.0
-      prettier: 3.9.10
+      prettier: 3.10.3
       secretlint: 13.1.0(supports-color@10.2.2)
       vitest: 4.1.12(@types/node@26.6.12)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
     transitivePeerDependencies:
@@ -9849,9 +9849,9 @@ snapshots:
       - jsonc-parser
       - smol-toml
 
-  '@anolilab/prettier-config@11.0.0(prettier@3.9.10)':
+  '@anolilab/prettier-config@11.0.0(prettier@3.10.3)':
     dependencies:
-      prettier: 3.9.10
+      prettier: 3.10.3
 
   '@anolilab/rc@4.0.10':
     dependencies:
@@ -17264,7 +17264,7 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier@3.9.10: {}
+  prettier@3.10.3: {}
 
   pretty-ms@9.3.1:
     dependencies:
