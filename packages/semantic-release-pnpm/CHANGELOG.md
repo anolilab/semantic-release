@@ -1,3 +1,10 @@
+## @anolilab/semantic-release-pnpm [8.1.40](https://github.com/anolilab/semantic-release/compare/@anolilab/semantic-release-pnpm@8.1.39...@anolilab/semantic-release-pnpm@8.1.40) (2026-12-22)
+
+
+### Dependencies
+
+* **normalize-url:** 9.0.1 → 10.0.0
+
 ## @anolilab/semantic-release-pnpm [8.1.39](https://github.com/anolilab/semantic-release/compare/@anolilab/semantic-release-pnpm@8.1.38...@anolilab/semantic-release-pnpm@8.1.39) (2026-12-19)
 
 
