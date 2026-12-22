@@ -188,8 +188,8 @@ catalogs:
       version: 0.28.2
   cli:
     '@sebbo2002/semantic-release-jsr':
-      specifier: 4.0.2
-      version: 4.0.2
+      specifier: 4.0.3
+      version: 4.0.3
     '@semantic-release/changelog':
       specifier: ^7.0.0
       version: 7.0.0
@@ -348,14 +348,14 @@ catalogs:
       specifier: ^10.2.1
       version: 10.2.1
     pkg-pr-new:
-      specifier: 0.0.93
-      version: 0.0.93
+      specifier: 0.0.96
+      version: 0.0.96
     resolve-from:
       specifier: ^5.0.0
       version: 5.0.0
     rimraf:
-      specifier: 6.1.3
-      version: 6.1.3
+      specifier: 6.1.5
+      version: 6.1.5
   prod:
     '@actions/core':
       specifier: 3.0.1
@@ -364,11 +364,11 @@ catalogs:
       specifier: 8.1.9
       version: 8.1.9
     '@semrel-extra/topo':
-      specifier: ^1.14.1
-      version: 1.14.1
+      specifier: ^1.14.2
+      version: 1.14.2
     audit-ci:
-      specifier: ^7.1.0
-      version: 7.1.0
+      specifier: ^7.1.1
+      version: 7.1.2
     conventional-changelog-conventionalcommits:
       specifier: 9.3.1
       version: 9.3.1
@@ -412,8 +412,8 @@ catalogs:
       specifier: 2.9.1
       version: 2.9.1
     yargs:
-      specifier: 18.2.0
-      version: 18.2.0
+      specifier: 18.2.1
+      version: 18.2.1
   test:
     '@vitest/coverage-v8':
       specifier: 4.1.12
@@ -477,15 +477,15 @@ catalogs:
       version: 8.0.0
 
 overrides:
-  browserslist@<=4.28.6: '>=4.29.5'
+  browserslist@<=4.28.6: '>=4.29.6'
   '@typescript-eslint/utils@<8.67.0': 8.76.0
   '@visulima/fs': ^7.0.3
   '@visulima/package': 5.0.43
   '@grpc/grpc-js@>=1.12.0 <1.12.7': '>=1.14.7'
-  '@hono/node-server': '>=2.1.6'
+  '@hono/node-server': '>=2.1.13'
   '@isaacs/brace-expansion@<=5.0.0': '>=5.0.1'
-  '@modelcontextprotocol/sdk@<1.25.2': '>=1.32.2'
-  '@modelcontextprotocol/sdk@>=1.10.0 <=1.25.3': '>=1.32.2'
+  '@modelcontextprotocol/sdk@<1.25.2': '>=1.32.3'
+  '@modelcontextprotocol/sdk@>=1.10.0 <=1.25.3': '>=1.32.3'
   ajv@<6.14.0: '>=6.15.0 <7'
   ajv@>=7.0.0-alpha.0 <8.18.0: '>=8.20.0'
   axios@<1.15.0: '>=1.21.0'
@@ -510,46 +510,46 @@ overrides:
   cross-spawn@>=7.0.0 <7.1.0: ^7.1.2
   defu@<=6.1.4: '>=6.1.7'
   diff@>=5.0.0 <5.2.2: '>=9.0.0'
-  fast-uri@>=3.0.0 <3.1.3: ^4.2.3
-  fast-uri@>=3.0.0 <=3.1.3: ^4.2.3
+  fast-uri@>=3.0.0 <3.1.3: ^4.2.4
+  fast-uri@>=3.0.0 <=3.1.3: ^4.2.4
   flatted@<3.4.0: '>=3.4.4'
   flatted@<=3.4.1: '>=3.4.4'
-  follow-redirects@<=1.15.11: '>=1.16.2'
-  form-data@>=4.0.0 <4.0.6: '>=4.0.6'
+  follow-redirects@<=1.15.11: '>=1.16.3'
+  form-data@>=4.0.0 <4.0.6: '>=4.0.7'
   glob@>=9.0.0 <=14.0.1: '>=14.0.6 <15'
   handlebars@>=4.0.0 <4.7.9: '>=4.7.10'
   handlebars@>=4.0.0 <=4.7.8: '>=4.7.10'
   handlebars@>=4.6.0 <=4.7.8: '>=4.7.10'
-  html-minifier-next@<=9.1.1: ^9.1.3
-  hono@<4.12.25: '>=4.13.16'
-  hono@>=4.0.0 <4.12.27: ^4.13.16
-  hono@>=4.11.8 <4.12.27: ^4.13.16
-  hono@>=4.3.3 <4.12.27: ^4.13.16
+  html-minifier-next@<=9.1.1: ^9.1.4
+  hono@<4.12.25: '>=4.13.27'
+  hono@>=4.0.0 <4.12.27: ^4.13.27
+  hono@>=4.11.8 <4.12.27: ^4.13.27
+  hono@>=4.3.3 <4.12.27: ^4.13.27
   js-yaml@<=4.1.1: '>=4.3.0 <5'
   js-yaml@>=4.0.0 <4.3.0: '>=4.3.0 <5'
   js-yaml@>=4.0.0 <6: '>=4.3.0 <5'
   shell-quote@>=1.8.4 <1.11.0: '>=1.12.0'
-  linkify-it@<=5.0.1: ^6.1.0
+  linkify-it@<=5.0.1: ^6.1.2
   lodash@<=4.17.23: '>=4.18.0'
   lodash@>=4.0.0 <=4.17.22: '>=4.18.1'
   lodash@>=4.0.0 <=4.17.23: '>=4.18.0'
   markdown-it@>=13.0.0 <14.1.1: '>=15.0.3'
   markdown-it@>=14.1.0 <14.3.3: '>=14.3.3 <15'
-  minimatch@<3.1.3: '>=11.0.10'
-  minimatch@<3.1.4: '>=11.0.10'
-  minimatch@>=10.0.0 <10.2.1: '>=11.0.10'
+  minimatch@<3.1.3: '>=11.0.19'
+  minimatch@<3.1.4: '>=11.0.19'
+  minimatch@>=10.0.0 <10.2.1: '>=11.0.19'
   minimatch@>=10.0.0 <10.2.3: '>=10.2.6 <11 || >=11.0.10'
   eslint-plugin-import-x>minimatch: '>=10.2.6 <12'
-  minimatch@>=5.0.0 <5.1.7: '>=11.0.10'
-  minimatch@>=5.0.0 <5.1.8: '>=11.0.10'
-  minimatch@>=9.0.0 <9.0.6: '>=11.0.10'
-  minimatch@>=9.0.0 <9.0.7: '>=11.0.10'
+  minimatch@>=5.0.0 <5.1.7: '>=11.0.19'
+  minimatch@>=5.0.0 <5.1.8: '>=11.0.19'
+  minimatch@>=9.0.0 <9.0.6: '>=11.0.19'
+  minimatch@>=9.0.0 <9.0.7: '>=11.0.19'
   path-to-regexp@>=8.0.0 <8.4.0: '>=9.0.1'
   picomatch@<2.3.2: '>=4.0.7'
   picomatch@>=4.0.0 <4.0.4: '>=4.0.7'
   protobufjs@>=7.5.0 <=7.6.4: ^8.8.1
-  qs@<6.14.1: '>=6.17.1'
-  qs@>=6.7.0 <=6.14.1: '>=6.17.1'
+  qs@<6.14.1: '>=6.17.2'
+  qs@>=6.7.0 <=6.14.1: '>=6.17.2'
   rollup@>=4.0.0 <4.59.0: '>=4.71.1'
   shell-quote@<=1.8.4: ^1.12.0
   shell-quote@>=1.1.0 <=1.8.3: ^1.12.0
@@ -559,7 +559,7 @@ overrides:
   css-what@<8.1.0: '>=8.1.0'
   semver@>=6.0.0 <6.3.2: '>=6.3.2 <7'
   semver@>=7.0.0 <7.8.6: '>=7.8.6 <8'
-  tar-fs@>=2.0.0 <2.1.4: '>=3.1.3'
+  tar-fs@>=2.0.0 <2.1.4: '>=3.1.4'
   terser@>=5.0.0 <5.51.3: ^5.51.4
   tmp@<0.2.7: '>=0.2.7'
   undici@<6.23.0: '>=8.12.3'
@@ -615,7 +615,7 @@ importers:
         version: 7.0.3(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
       audit-ci:
         specifier: catalog:prod
-        version: 7.1.0
+        version: 7.1.2
       browserslist-config-anolilab:
         specifier: catalog:network
         version: 10.0.0
@@ -642,7 +642,7 @@ importers:
         version: 23.3.3
       pkg-pr-new:
         specifier: catalog:node
-        version: 0.0.93
+        version: 0.0.96
       plop:
         specifier: catalog:prod
         version: 4.0.5(@types/node@26.6.12)
@@ -654,7 +654,7 @@ importers:
         version: 0.3.25
       rimraf:
         specifier: catalog:node
-        version: 6.1.3
+        version: 6.1.5
       secretlint:
         specifier: catalog:lint
         version: 13.1.0(supports-color@10.2.2)
@@ -678,7 +678,7 @@ importers:
     dependencies:
       '@semrel-extra/topo':
         specifier: catalog:prod
-        version: 1.14.1
+        version: 1.14.2
       '@visulima/fs':
         specifier: ^7.0.3
         version: 7.0.3(@visulima/yaml@1.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
@@ -720,7 +720,7 @@ importers:
         version: 2.9.1
       yargs:
         specifier: catalog:prod
-        version: 18.2.0
+        version: 18.2.1
     devDependencies:
       '@anolilab/eslint-config':
         specifier: catalog:lint
@@ -736,7 +736,7 @@ importers:
         version: 8.1.39(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)(supports-color@10.2.2)
       '@sebbo2002/semantic-release-jsr':
         specifier: catalog:cli
-        version: 4.0.2
+        version: 4.0.3
       '@secretlint/secretlint-rule-preset-recommend':
         specifier: catalog:lint
         version: 13.1.0
@@ -820,7 +820,7 @@ importers:
         version: 0.3.25
       rimraf:
         specifier: catalog:node
-        version: 6.1.3
+        version: 6.1.5
       rollup:
         specifier: catalog:dev
         version: 4.71.1
@@ -920,7 +920,7 @@ importers:
         version: 3.10.3
       rimraf:
         specifier: catalog:node
-        version: 6.1.3
+        version: 6.1.5
       rollup:
         specifier: catalog:dev
         version: 4.71.1
@@ -1026,7 +1026,7 @@ importers:
         version: 3.10.3
       rimraf:
         specifier: catalog:node
-        version: 6.1.3
+        version: 6.1.5
       rollup:
         specifier: catalog:dev
         version: 4.71.1
@@ -1183,7 +1183,7 @@ importers:
         version: 3.10.3
       rimraf:
         specifier: catalog:node
-        version: 6.1.3
+        version: 6.1.5
       rollup:
         specifier: catalog:dev
         version: 4.71.1
@@ -1262,7 +1262,7 @@ importers:
         version: 3.10.3
       rimraf:
         specifier: catalog:node
-        version: 6.1.3
+        version: 6.1.5
       secretlint:
         specifier: catalog:lint
         version: 13.1.0(supports-color@10.2.2)
@@ -2093,6 +2093,9 @@ packages:
 
   '@isaacs/nonrecursive-glob-match@1.1.0':
     resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
+
+  '@isaacs/nonrecursive-glob-match@1.1.9':
+    resolution: {integrity: sha512-uXuV6TxU6czn7KUFnzIMwFCv4WJjOQWFViuBHIagewb5IVG4wvziEE6PIecZ68onEFrvfIRFoI1CqsQrKnC3tA==}
 
   '@jest/diff-sequences@30.0.1':
     resolution: {integrity: sha512-n5H8QLDJ47QqbCNn5SuFjCRDrOLEZ0h8vAHCK5RL9Ls7Xa8AQLa/YxAc9UjFqoEDM48muwtBGjtMY5cr0PLDCw==}
@@ -3002,8 +3005,8 @@ packages:
   '@rviscomi/capo.js@2.3.1':
     resolution: {integrity: sha512-RW3MxHN/HujvKHgDFEq9+vg+6EeOJSgYSwCQ4c3HwGvHMSQNeW89IsEvAYFkKZDeqjGbblRBwNSJdkbl5RnL3Q==}
 
-  '@sebbo2002/semantic-release-jsr@4.0.2':
-    resolution: {integrity: sha512-8ts3nWCxX8sTs7TOxcVDMMCuQcmjGY9ic9FyhbZ5Uevt1xF8xjcekDJuQ0OkwvLYyvVq22h2H5XrSPm9b1IwsA==}
+  '@sebbo2002/semantic-release-jsr@4.0.3':
+    resolution: {integrity: sha512-hULXM6+hlNYxuIv7FfZjeBItGp2t9G4s8IXGFUTstBYnf06prv+8hcpwwscImIyTXZJxdwx9uq3Psg9HcelTUg==}
     engines: {node: 22 || >=24.0.0}
 
   '@sec-ant/readable-stream@0.4.1':
@@ -3098,8 +3101,8 @@ packages:
     peerDependencies:
       semantic-release: '>=20.1.0'
 
-  '@semrel-extra/topo@1.14.1':
-    resolution: {integrity: sha512-V7hlOQoBXgqLSa4ai9S0LGOO7cKTqRu5dh0T83xfE+VqZQmDkuRm956ooJ2/M8y62kWIxS2VEfePnEoB74x6fg==}
+  '@semrel-extra/topo@1.14.2':
+    resolution: {integrity: sha512-hmzt8ZMptbyaf+QDbYRXtO4+febOb4Uf9bIAfsW3XosJDa2Ucum3QytW+ogaI1+m9SiCxuNJbLIhjidSH4RFuA==}
 
   '@shikijs/engine-oniguruma@3.23.0':
     resolution: {integrity: sha512-1nWINwKXxKKLqPibT5f4pAFLej9oZzQTsby8942OTlsJzOBZ0MWKiwzMsd+jhzu8YPCHAswGnnN1YtQfirL35g==}
@@ -3964,7 +3967,7 @@ packages:
       elysia: '>=1.0'
       express: '>=4.0'
       fastify: '>=4.0'
-      hono: '>=4.13.16'
+      hono: '>=4.13.27'
       next: '>=14.0'
       rotating-file-stream: '>=3.2.9'
     peerDependenciesMeta:
@@ -4476,8 +4479,8 @@ packages:
     resolution: {integrity: sha512-+q/t7Ekv1EDY2l6Gda6LLiX14rU9TV20Wa3ofeQmwPFZbOMo9DXrLbOjFaaclkXKWidIaopwAObQDqwWtGUjqg==}
     engines: {node: '>= 4.0.0'}
 
-  audit-ci@7.1.0:
-    resolution: {integrity: sha512-PjjEejlST57S/aDbeWLic0glJ8CNl/ekY3kfGFPMrPkmuaYaDKcMH0F9x9yS9Vp6URhuefSCubl/G0Y2r6oP0g==}
+  audit-ci@7.1.2:
+    resolution: {integrity: sha512-xQJ9PmDaGNQWZlE+6bJOsO9svd4++6d8B++b3n/jQnb9Y0Q7mAZELHe7IvQthUXiPtr3vbHSPU4FptLeiXWGug==}
     engines: {node: '>=16'}
     hasBin: true
 
@@ -4505,6 +4508,11 @@ packages:
 
   baseline-browser-mapping@2.11.34:
     resolution: {integrity: sha512-Aqr8mA1kIvyJ3UY5YAY7ib8LSo1DmDMbMnVqGPtsKW1LxaFQFwn9Eb3yvq2fUKJsRvaXjnAV7R5osqETapzNiA==}
+    engines: {node: '>=6.0.0'}
+    hasBin: true
+
+  baseline-browser-mapping@2.11.46:
+    resolution: {integrity: sha512-Jk24mGVzPSBapc3c6BQYCfVl0utM/TSF2m45rv7N751py9N6Xyfu+gDyAXEUxxREstjLmpCgHq4ucYuQaP9BQQ==}
     engines: {node: '>=6.0.0'}
     hasBin: true
 
@@ -4559,8 +4567,8 @@ packages:
     engines: {node: ^6 || ^7 || ^8 || ^9 || ^10 || ^11 || ^12 || >=13.7}
     hasBin: true
 
-  browserslist@4.29.5:
-    resolution: {integrity: sha512-khTmKu5NGYTotqcYo8Bew2k4RAE9PuXRSFRXG2lQBrCEQHyeQ/vX6gKMxfokwywBsLiXZMnHsmWMG1pnO8J7uQ==}
+  browserslist@4.30.0:
+    resolution: {integrity: sha512-t4ozzUM4hG9tl8A7aKwCVFmXBSbKDkYeduivsnuYQ50ZremInN4uYkxAq4AnwqLxOp03cC4cMf3Dl2VkCxOUEQ==}
     engines: {node: ^6 || ^7 || ^8 || ^9 || ^10 || ^11 || ^12 || >=13.7}
     hasBin: true
 
@@ -4659,6 +4667,9 @@ packages:
 
   caniuse-lite@1.0.30001819:
     resolution: {integrity: sha512-LFUqIIAwpzsIuevnKnsR9qnStBcgzPShTX61lBwN9uFkkf8o8zLiebEjbW8AYtZiF+1YKDWfdt/pWDtMuG8Xwg==}
+
+  caniuse-lite@1.0.30001835:
+    resolution: {integrity: sha512-IG9v1v4TDMba/t3JZ1D1z1N+t2WIkFg3OnHbYwKR0tgbFbDK86BjYKUF1tPV4AzSESzvrSEDCPHvNs6oL5oyww==}
 
   ccount@1.1.0:
     resolution: {integrity: sha512-vlNK021QdI7PNeiUh/lKkC/mNHHfV0m/Ad5JoI0TYtlBnJAslM/JIkm/tGC88bkLIwO6OQ5uV6ztS6kVAtCDlg==}
@@ -5212,6 +5223,9 @@ packages:
   electron-to-chromium@1.5.464:
     resolution: {integrity: sha512-nRa65aFge40viPAKxMKULIY8tcXKwKboJWNn4RoKwyWXJ6SP7BnrDGKUTzc64818jIciH0PK7LSF8QzZes19GA==}
 
+  electron-to-chromium@1.5.513:
+    resolution: {integrity: sha512-JVZ/CPo464h3W7kSoNzxEa4ddkBcHN+7g7Fb0TggXL/pWBDrAVqs01AH3eYrvUIsRxARl05Y2C42QYVVqFgYvA==}
+
   emoji-regex@10.6.0:
     resolution: {integrity: sha512-toUI84YS5YmxW219erniWD0CIVOo46xGKColeNQRgOzDorgBi1v4D71/OFzgD9GO2UGKIv1C3Sp8DAn0+j5w7A==}
 
@@ -5704,8 +5718,8 @@ packages:
   fast-string-width@3.0.2:
     resolution: {integrity: sha512-gX8LrtNEI5hq8DVUfRQMbr5lpaS4nMIWV+7XEbXk2b8kiQIizgnlr12B4dA3ZEx3308ze0O4Q1R+cHts8kyUJg==}
 
-  fast-uri@4.2.3:
-    resolution: {integrity: sha512-I1PXwP5eAhlNlcdpjt9CgB59op2ZvZfxw+BkqGFVIUOgNpCVTcTqp3HhTX7brxj5vsip+nSY4nTvff+eIA76hg==}
+  fast-uri@4.2.4:
+    resolution: {integrity: sha512-ARrctoImibWG27hlPe0Gc93d6HwZBYipqd9QhnXyYzS101vKmqx2J/1R8kzhnnYTph0umtJqu9rqIuYtVDaAOg==}
 
   fast-wrap-ansi@0.2.0:
     resolution: {integrity: sha512-rLV8JHxTyhVmFYhBJuMujcrHqOT2cnO5Zxj37qROj23CP39GXubJRBUFF0z8KFK77Uc0SukZUf7JZhsVEQ6n8w==}
@@ -5942,6 +5956,10 @@ packages:
     resolution: {integrity: sha512-ob8P0VbyEjcLG2ycNYmzYhZj65kkcN5b7tt5moGhTq3rkXtuU8MB+i0GIzPtLnSHVF2DkK4M+nQRojDvsOGVJw==}
     engines: {node: 18 || 20 || >=22}
 
+  glob@15.0.9:
+    resolution: {integrity: sha512-EhPyXcDQZ2vj4bNPJp4+W69z70+i0WgA5CwgQhvGfJ7liP7r2hFHBC3n9W6eS/dxWqOgvWLHDw26W/PO7LVsAA==}
+    engines: {node: 20 || >=22}
+
   glob@7.2.3:
     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}
     deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
@@ -6135,8 +6153,8 @@ packages:
   html-escaper@2.0.2:
     resolution: {integrity: sha512-H2iMtd0I4Mt5eYiapRdIDjp+XzelXQ0tFE4JS7YFwFevXXMmOp9myNrUvCg0D6ws8iqkRPBfKHgbwig1SmlLfg==}
 
-  html-minifier-next@9.1.3:
-    resolution: {integrity: sha512-RXHFUFqKz3GzGQxffqC+8VsNFo+N0ITMyIYwnrvQlihsgYol+jQYm46sWHpcfMOaMEIy9U9X3M1EwI++AhNlkg==}
+  html-minifier-next@9.1.4:
+    resolution: {integrity: sha512-otyPIfx6BtQ+PmPxX0qDYomi1GMeoIWbioi8ErcVHdMpv/NxNS32VV2XJFjxr7Gd7xDFZJKDA7pQZua4M4bHPw==}
     engines: {node: '>=22.13'}
     deprecated: Continued as html-minifier; see https://meiert.com/blog/html-minifier-next-to-html-minifier/
     hasBin: true
@@ -7449,6 +7467,10 @@ packages:
     resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
     engines: {node: 20 || >=22}
 
+  minimatch@11.0.20:
+    resolution: {integrity: sha512-X7fy4MvfXcAfczUoo+PJm3HGgJQW6AeDXTjrfTSj3CQe7kWrSP34FataWix0jI5+nyhWFoLtnP9nuyKWjpOqhw==}
+    engines: {node: 20 || >=22}
+
   minimist-options@4.1.0:
     resolution: {integrity: sha512-Q4r8ghd80yhO/0j1O3B2BjweX3fiHg9cdOwjJd2J76Q135c+NDxGCqdYKQ1SKBuFfgWbAUzBfvYjPUEeNgqN1A==}
     engines: {node: '>= 6'}
@@ -7571,6 +7593,10 @@ packages:
 
   node-releases@2.0.60:
     resolution: {integrity: sha512-OmO8+GM1JUZqXET720VrJCwkjUCXmCMQm0Z3UDDRbfNLHS4NEAvY60j5jiFv0tkKw2PNNlqOLhahVmwJIOLDIQ==}
+    engines: {node: '>=18'}
+
+  node-releases@2.0.70:
+    resolution: {integrity: sha512-y/7KPRPlbPTIQqq+nXYiP3FPcnKP/9jGrMDENgjy72T2S6XhtnSjry0wbQhi7h/CR5BuR5Q4gN7zURnq9BEWIA==}
     engines: {node: '>=18'}
 
   node-stream-zip@1.16.0:
@@ -8015,6 +8041,10 @@ packages:
     resolution: {integrity: sha512-1pTbQqH1wIwMi/eleQ5leFTTCkzFsPcgXNjwOA8YGGW/W4/kHT3dssE7Z6NH+zuqNLOzOB0uaD61yl7cAcVhgg==}
     engines: {node: 18 || 20 || >=22}
 
+  path-scurry@4.1.4:
+    resolution: {integrity: sha512-BbWFe6YCp4XxBVXBsoZwkQWr+hvVJnfVQNIQ8uE1OqLklAdM2WMRtY4qrMQZHyLT7bQPrkoA4HZB7grXy9vCRw==}
+    engines: {node: 20 || >=22}
+
   path-to-glob-pattern@2.0.1:
     resolution: {integrity: sha512-tmciSlVyHnX0LC86+zSr+0LURw9rDPw8ilhXcmTpVUOnI6OsKdCzXQs5fTG10Bjz26IBdnKL3XIaP+QvGsk5YQ==}
 
@@ -8047,8 +8077,8 @@ packages:
     resolution: {integrity: sha512-C+VUP+8jis7EsQZIhDYmS5qlNtjv2yP4SNtjXK9AP1ZcTRlnSfuumaTnRfYZnYgUUYVIKqL0fRvmUGDV2fmp6g==}
     engines: {node: '>=4'}
 
-  pkg-pr-new@0.0.93:
-    resolution: {integrity: sha512-JH3HEO+m8sNFpalNAeGrNKjdwxNcXT3yuEuGMU/65dvLojPo+Ofnmc8la2v2ceisjXTOKQw/738Pj4KNFY7F+w==}
+  pkg-pr-new@0.0.96:
+    resolution: {integrity: sha512-Bf+yC07plGl4//ojB/w8JM15+k+EXU7t5dfDTgOo5sNCAM9Ap7ZLQ9CKnqG4Pt5MuY3iIA/lc0iDz8ARJSDI9w==}
     hasBin: true
 
   pkg-types@1.3.1:
@@ -8384,8 +8414,8 @@ packages:
     resolution: {integrity: sha512-g6QUff04oZpHs0eG5p83rFLhHeV00ug/Yf9nZM6fLeUrPguBTkTQOdpAWWspMh55TZfVQDPaN3NQJfbVRAxdIw==}
     engines: {iojs: '>=1.0.0', node: '>=0.10.0'}
 
-  rimraf@6.1.3:
-    resolution: {integrity: sha512-LKg+Cr2ZF61fkcaK1UdkH2yEBBKnYjTyWzTJT6KNPcSPaiT7HSdhtMXQuN5wkTX0Xu72KQ1l8S42rlmexS2hSA==}
+  rimraf@6.1.5:
+    resolution: {integrity: sha512-gcNfGUwu0LdM82sEP6J43BqBEtmPXbUEFRqLx44N5QuWI/juZWh78V6op/0LAO0oEZF11+4niWgJqpzKdmpQVw==}
     engines: {node: 20 || >=22}
     hasBin: true
 
@@ -9075,8 +9105,8 @@ packages:
     resolution: {integrity: sha512-fK4DKkEcrpBbK6uANekH37VeNAb/88qKdkqc/nBOFJpHdvXKXdA4lZRkiM6zNlow00Zp4W4/lnWyqqCaOQlg/w==}
     engines: {node: '>=6', npm: '>=5'}
 
-  toposource@1.2.0:
-    resolution: {integrity: sha512-sb8zWvXUWJ+jqnHM/+ud7muOT3wi0lVL/DFHH+CxTViSngzhRrIm8nensUOcxuLUNAMdsfE9DxZjLX3GhCTJKg==}
+  toposource@1.2.2:
+    resolution: {integrity: sha512-sJ8fFfFduWGjaL67VSG8f3NtR/tTcU6EPBDzDNWi6BKkFeDnpgJalQLV3bwdSPV8iRMd3rdyUsHr2sReEXV7cw==}
 
   totalist@3.0.1:
     resolution: {integrity: sha512-sf4i37nQ2LBx4m3wB74y+ubopq6W/dIzXg0FDGjsYnZHVa1Da8FH853wlL2gtUhg+xJXjfk3kUZS3BRoQeoQBQ==}
@@ -9396,7 +9426,13 @@ packages:
     resolution: {integrity: sha512-t8wonIOdQyOjtPd2VktlBu6QjTVTks6v8bSi7kd0r2Vll8TK1JYDZtRRdbmCHOAMphkZgrzK+L+vXK4pyZ8t4A==}
     hasBin: true
     peerDependencies:
-      browserslist: '>=4.29.5'
+      browserslist: '>=4.29.6'
+
+  update-browserslist-db@1.4.0:
+    resolution: {integrity: sha512-WPJuOnjI9FWDct4fB+ej4Mz8opLaw5CDcZ2t44tFZ0vIQVYWzBhWR3mkixuUj/A7+vY4V9+ApOZ2YYLwdgq46w==}
+    hasBin: true
+    peerDependencies:
+      browserslist: '>=4.29.6'
 
   update-notifier@6.0.2:
     resolution: {integrity: sha512-EDxhTEVPZZRLWYcJ4ZXjGFN0oP7qYvbXWzEgRm/Yql4dHX5wDbvh89YHP6PK1lzZJYrMtXUuZZz8XGK+U6U1og==}
@@ -9730,8 +9766,8 @@ packages:
     resolution: {integrity: sha512-GZtjxm/J/4TSxuL3FNYjCmLktBTnIw/rVmKSIyKeYAZpmJB2ig9VauCC5xsa82GNKVKDAqpOn3KVzNt0zmrU0g==}
     engines: {node: '>=12'}
 
-  yargs@18.2.0:
-    resolution: {integrity: sha512-9OpKOLeaoNFecEp7P6iYbzze/5CqWoH7N3SMs/6y1XF4nMvFMspEGZzJ6uFi9MmQwXhyzqYoSEKO3tvA3Z/o2w==}
+  yargs@18.2.1:
+    resolution: {integrity: sha512-0jkW1G4tKoGBS83KX29iv8yjnnfWi2mpl/llURSvX+ldzzowcb7yfhGNWtoInymcYjRSqh1n/ZfcuJZoc/fZfQ==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=23}
 
   yocto-queue@0.1.0:
@@ -10050,7 +10086,7 @@ snapshots:
     dependencies:
       '@babel/compat-data': 8.1.7
       '@babel/helper-validator-option': 8.1.5
-      browserslist: 4.29.5
+      browserslist: 4.30.0
       flru: 1.0.2
       verkit: 0.5.0
 
@@ -10166,7 +10202,7 @@ snapshots:
       '@commitlint/read': 21.3.0(conventional-commits-parser@7.1.3)
       '@commitlint/types': 21.3.0
       tinyexec: 1.3.1
-      yargs: 18.2.0
+      yargs: 18.2.1
     transitivePeerDependencies:
       - conventional-commits-filter
       - conventional-commits-parser
@@ -10709,6 +10745,8 @@ snapshots:
 
   '@isaacs/nonrecursive-glob-match@1.1.0': {}
 
+  '@isaacs/nonrecursive-glob-match@1.1.9': {}
+
   '@jest/diff-sequences@30.0.1': {}
 
   '@jridgewell/gen-mapping@0.3.13':
@@ -10812,7 +10850,7 @@ snapshots:
     dependencies:
       '@npmcli/name-from-folder': 2.0.0
       glob: 14.0.7
-      minimatch: 11.0.10
+      minimatch: 11.0.20
       read-package-json-fast: 3.0.2
 
   '@npmcli/name-from-folder@2.0.0': {}
@@ -11332,7 +11370,7 @@ snapshots:
 
   '@rviscomi/capo.js@2.3.1': {}
 
-  '@sebbo2002/semantic-release-jsr@4.0.2':
+  '@sebbo2002/semantic-release-jsr@4.0.3':
     dependencies:
       '@semantic-release/error': 4.0.0
       jsr: 0.14.3
@@ -11515,11 +11553,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@semrel-extra/topo@1.14.1':
+  '@semrel-extra/topo@1.14.2':
     dependencies:
       fast-glob: 3.3.3
       js-yaml: 4.3.2
-      toposource: 1.2.0
+      toposource: 1.2.2
 
   '@shikijs/engine-oniguruma@3.23.0':
     dependencies:
@@ -12425,7 +12463,7 @@ snapshots:
       '@visulima/path': 4.0.0
       '@visulima/rollup-plugin-dts': 1.1.0(@ts-macro/tsc@0.3.7(rollup@4.71.1)(typescript@6.0.3))(ini@7.0.0)(json5@2.2.3)(rolldown@1.2.19)(rollup@4.71.1)(smol-toml@1.9.0)(typescript@6.0.3)
       clean-css: 5.3.3
-      html-minifier-next: 9.1.3
+      html-minifier-next: 9.1.4
       magic-string: 0.30.21
       oxc-resolver: 11.24.2
       oxc-transform: 0.153.0
@@ -12485,7 +12523,7 @@ snapshots:
       estree-walker: 3.0.3
       fastest-levenshtein: 1.0.16
       hookable: 6.1.2
-      html-minifier-next: 9.1.3
+      html-minifier-next: 9.1.4
       jiti: 2.7.0
       magic-string: 0.30.21
       mime: 4.1.1
@@ -12836,7 +12874,7 @@ snapshots:
   ajv@8.20.0:
     dependencies:
       fast-deep-equal: 3.1.3
-      fast-uri: 4.2.3
+      fast-uri: 4.2.4
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
 
@@ -12964,7 +13002,7 @@ snapshots:
 
   at-least-node@1.0.0: {}
 
-  audit-ci@7.1.0:
+  audit-ci@7.1.2:
     dependencies:
       cross-spawn: 7.1.2
       escape-string-regexp: 4.0.0
@@ -12991,6 +13029,8 @@ snapshots:
   baseline-browser-mapping@2.11.32: {}
 
   baseline-browser-mapping@2.11.34: {}
+
+  baseline-browser-mapping@2.11.46: {}
 
   bcrypt-pbkdf@1.0.2:
     dependencies:
@@ -13053,13 +13093,13 @@ snapshots:
       node-releases: 2.0.60
       update-browserslist-db: 1.3.4(browserslist@4.29.4)
 
-  browserslist@4.29.5:
+  browserslist@4.30.0:
     dependencies:
-      baseline-browser-mapping: 2.11.34
-      caniuse-lite: 1.0.30001819
-      electron-to-chromium: 1.5.464
-      node-releases: 2.0.60
-      update-browserslist-db: 1.3.4(browserslist@4.29.5)
+      baseline-browser-mapping: 2.11.46
+      caniuse-lite: 1.0.30001835
+      electron-to-chromium: 1.5.513
+      node-releases: 2.0.70
+      update-browserslist-db: 1.4.0(browserslist@4.30.0)
 
   bubble-stream-error@0.0.1: {}
 
@@ -13159,6 +13199,8 @@ snapshots:
   camelcase@8.0.0: {}
 
   caniuse-lite@1.0.30001819: {}
+
+  caniuse-lite@1.0.30001835: {}
 
   ccount@1.1.0: {}
 
@@ -13706,6 +13748,8 @@ snapshots:
 
   electron-to-chromium@1.5.464: {}
 
+  electron-to-chromium@1.5.513: {}
+
   emoji-regex@10.6.0: {}
 
   emoji-regex@8.0.0: {}
@@ -13969,7 +14013,7 @@ snapshots:
     dependencies:
       '@mdn/browser-compat-data': 6.1.5
       ast-metadata-inferer: 0.8.1
-      browserslist: 4.29.5
+      browserslist: 4.30.0
       eslint: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
       find-up: 5.0.0
       globals: 15.15.0
@@ -14180,7 +14224,7 @@ snapshots:
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))
       '@eslint/css-tree': 4.1.2
-      browserslist: 4.29.5
+      browserslist: 4.30.0
       change-case: 5.4.4
       ci-info: 4.4.0
       core-js-compat: 3.51.0
@@ -14410,7 +14454,7 @@ snapshots:
     dependencies:
       fast-string-truncated-width: 3.0.3
 
-  fast-uri@4.2.3: {}
+  fast-uri@4.2.4: {}
 
   fast-wrap-ansi@0.2.0:
     dependencies:
@@ -14668,12 +14712,17 @@ snapshots:
       minipass: 7.1.3
       path-scurry: 3.0.0
 
+  glob@15.0.9:
+    dependencies:
+      minimatch: 11.0.20
+      path-scurry: 4.1.4
+
   glob@7.2.3:
     dependencies:
       fs.realpath: 1.0.0
       inflight: 1.0.6
       inherits: 2.0.4
-      minimatch: 11.0.10
+      minimatch: 11.0.20
       once: 1.4.0
       path-is-absolute: 1.0.1
 
@@ -14682,7 +14731,7 @@ snapshots:
       fs.realpath: 1.0.0
       inflight: 1.0.6
       inherits: 2.0.4
-      minimatch: 11.0.10
+      minimatch: 11.0.20
       once: 1.4.0
 
   global-directory@5.0.0:
@@ -14902,7 +14951,7 @@ snapshots:
 
   html-escaper@2.0.2: {}
 
-  html-minifier-next@9.1.3:
+  html-minifier-next@9.1.4:
     dependencies:
       commander: 15.1.0
       entities: 9.0.0
@@ -16655,6 +16704,11 @@ snapshots:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.0.12
 
+  minimatch@11.0.20:
+    dependencies:
+      '@isaacs/nonrecursive-glob-match': 1.1.9
+      brace-expansion: 5.0.12
+
   minimist-options@4.1.0:
     dependencies:
       arrify: 1.0.1
@@ -16789,6 +16843,8 @@ snapshots:
       - '@types/node'
 
   node-releases@2.0.60: {}
+
+  node-releases@2.0.70: {}
 
   node-stream-zip@1.16.0: {}
 
@@ -17353,6 +17409,8 @@ snapshots:
       lru-cache: 11.5.3
       minipass: 7.1.3
 
+  path-scurry@4.1.4: {}
+
   path-to-glob-pattern@2.0.1: {}
 
   path-type@4.0.0: {}
@@ -17376,7 +17434,7 @@ snapshots:
       find-up: 2.1.0
       load-json-file: 4.0.0
 
-  pkg-pr-new@0.0.93: {}
+  pkg-pr-new@0.0.96: {}
 
   pkg-types@1.3.1:
     dependencies:
@@ -17817,9 +17875,9 @@ snapshots:
 
   reusify@1.1.0: {}
 
-  rimraf@6.1.3:
+  rimraf@6.1.5:
     dependencies:
-      glob: 14.0.7
+      glob: 15.0.9
       package-json-from-dist: 1.0.1
 
   rolldown@1.2.19:
@@ -17880,7 +17938,7 @@ snapshots:
       open: 11.0.4
       picomatch: 4.0.7
       source-map: 0.8.0
-      yargs: 18.2.0
+      yargs: 18.2.1
     optionalDependencies:
       rolldown: 1.2.19
       rollup: 4.71.1
@@ -18064,7 +18122,7 @@ snapshots:
       resolve-from: 5.0.0
       semver: 7.8.6
       signale: 1.4.0
-      yargs: 18.2.0
+      yargs: 18.2.1
     transitivePeerDependencies:
       - kerberos
       - supports-color
@@ -18565,7 +18623,7 @@ snapshots:
 
   textlint-rule-no-dead-link@6.2.3(textlint@15.8.0(supports-color@10.2.2)):
     dependencies:
-      minimatch: 11.0.10
+      minimatch: 11.0.20
       p-memoize: 8.0.0
       p-queue: 8.1.1
       textlint-rule-helper: 2.5.0
@@ -18714,7 +18772,7 @@ snapshots:
 
   too-wordy@0.3.6: {}
 
-  toposource@1.2.0: {}
+  toposource@1.2.2: {}
 
   totalist@3.0.1: {}
 
@@ -19129,9 +19187,9 @@ snapshots:
       escalade: 3.2.0
       picocolors: 1.1.1
 
-  update-browserslist-db@1.3.4(browserslist@4.29.5):
+  update-browserslist-db@1.4.0(browserslist@4.30.0):
     dependencies:
-      browserslist: 4.29.5
+      browserslist: 4.30.0
       escalade: 3.2.0
       picocolors: 1.1.1
 
@@ -19490,7 +19548,7 @@ snapshots:
       y18n: 5.0.8
       yargs-parser: 21.1.1
 
-  yargs@18.2.0:
+  yargs@18.2.1:
     dependencies:
       cliui: 9.0.1
       escalade: 3.2.0
