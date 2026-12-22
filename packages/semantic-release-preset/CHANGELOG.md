@@ -1,3 +1,10 @@
+## @anolilab/semantic-release-preset [13.4.44](https://github.com/anolilab/semantic-release/compare/@anolilab/semantic-release-preset@13.4.43...@anolilab/semantic-release-preset@13.4.44) (2026-12-22)
+
+
+### Dependencies
+
+* **@anolilab/semantic-release-pnpm:** upgraded to 8.1.40
+
 ## @anolilab/semantic-release-preset [13.4.43](https://github.com/anolilab/semantic-release/compare/@anolilab/semantic-release-preset@13.4.42...@anolilab/semantic-release-preset@13.4.43) (2026-12-19)
 
 
