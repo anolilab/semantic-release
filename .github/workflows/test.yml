@@ -61,15 +61,13 @@ jobs:
             matrix:
                 os:
                     - "ubuntu-latest"
-                node_version: ["22", "24", "25", "26"]
+                node_version: ["22", "24", "26"]
                 semantic_release_version: ["^24", "^25", "^26"]
                 # semantic-release 26 requires Node.js >=26.13
                 exclude:
                     - node_version: "22"
                       semantic_release_version: "^26"
                     - node_version: "24"
-                      semantic_release_version: "^26"
-                    - node_version: "25"
                       semantic_release_version: "^26"
             fail-fast: false
         runs-on: "${{ matrix.os }}"
@@ -103,7 +101,7 @@ jobs:
               with:
                   node-version: "${{ matrix.node_version }}"
                   enable-nx-cache: false
-                  npm-version: "${{ matrix.node_version == '25' && '11' || 'latest' }}"
+                  npm-version: "latest"
                   # `npm audit signatures` currently fails resolving esbuild's cross-platform
                   # optionalDependencies (`No matching version found for @esbuild/aix-ppc64@0.0.0`).
                   # The registry-side metadata issue also breaks previously-green commits, so it
@@ -133,7 +131,7 @@ jobs:
             matrix:
                 os:
                     - "ubuntu-latest"
-                node_version: ["22", "24", "25", "26"]
+                node_version: ["22", "24", "26"]
             fail-fast: false
         runs-on: "${{ matrix.os }}"
         env:
@@ -165,7 +163,7 @@ jobs:
               uses: "anolilab/workflows/step/setup@24c7a0fcf8d2b5c679592b083229f6abf2fda0e0" # v26.1.0
               with:
                   node-version: "${{ matrix.node_version }}"
-                  npm-version: "${{ matrix.node_version == '25' && '11' || 'latest' }}"
+                  npm-version: "latest"
                   # See the note on the other setup step: `npm audit signatures` fails on
                   # esbuild's cross-platform optionalDependencies due to a registry-side issue.
                   run-signatures-audit: "false"

@@ -56,7 +56,6 @@
         "@commitlint/cli": "catalog:lint",
         "@commitlint/config-conventional": "catalog:lint",
         "@nx/workspace": "catalog:monorepo",
-        "@secretlint/secretlint-rule-preset-recommend": "catalog:lint",
         "@visulima/fs": "catalog:prod",
         "audit-ci": "catalog:prod",
         "browserslist-config-anolilab": "catalog:network",
