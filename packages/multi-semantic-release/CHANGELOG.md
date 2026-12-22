@@ -1,3 +1,11 @@
+## @anolilab/multi-semantic-release [4.6.8](https://github.com/anolilab/semantic-release/compare/@anolilab/multi-semantic-release@4.6.7...@anolilab/multi-semantic-release@4.6.8) (2026-12-22)
+
+
+### Dependencies
+
+* **@semrel-extra/topo:** ^1.14.1 → ^1.14.2
+* **yargs:** 18.2.0 → 18.2.1
+
 ## @anolilab/multi-semantic-release [4.6.7](https://github.com/anolilab/semantic-release/compare/@anolilab/multi-semantic-release@4.6.6...@anolilab/multi-semantic-release@4.6.7) (2026-12-19)
 
 

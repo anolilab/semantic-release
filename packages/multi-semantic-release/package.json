@@ -1,6 +1,6 @@
 {
     "name": "@anolilab/multi-semantic-release",
-    "version": "4.6.7",
+    "version": "4.6.8",
     "description": "A multi semantic release tool for a monorepo.",
     "keywords": [
         "anolilab",
@@ -97,7 +97,7 @@
         "@anolilab/eslint-config": "catalog:lint",
         "@anolilab/prettier-config": "catalog:lint",
         "@anolilab/semantic-release-clean-package-json": "5.5.31",
-        "@anolilab/semantic-release-pnpm": "8.1.39",
+        "@anolilab/semantic-release-pnpm": "8.1.40",
         "@sebbo2002/semantic-release-jsr": "catalog:cli",
         "@secretlint/secretlint-rule-preset-recommend": "catalog:lint",
         "@semantic-release/changelog": "catalog:cli",
