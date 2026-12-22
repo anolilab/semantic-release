@@ -19,4 +19,4 @@ jobs:
             lint_yaml: true
             lint_actionlint: true
             lint_rust: false
-            node_version: "22"
+            node_version: "22.24.0"

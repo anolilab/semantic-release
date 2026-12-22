@@ -10,9 +10,8 @@
             allowedVersions: "<10",
         },
         {
-            // js-yaml 5 is ESM-only without a default export; @semrel-extra/topo and
-            // multi-semantic-release import it as `import yaml from "js-yaml"`. The
-            // overrides in pnpm-workspace.yaml pin every consumer to 4.x for that reason.
+            // js-yaml 5 is ESM-only without a default export; @semrel-extra/topo imports it as
+            // `import yaml from "js-yaml"` and declares ^4 itself.
             matchPackageNames: ["js-yaml"],
             allowedVersions: "<5",
         },

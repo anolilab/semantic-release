@@ -83,8 +83,7 @@
     "devDependencies": {
         "@anolilab/eslint-config": "catalog:lint",
         "@anolilab/prettier-config": "catalog:lint",
-        "@anolilab/semantic-release-pnpm": "8.1.39",
-        "@secretlint/secretlint-rule-preset-recommend": "catalog:lint",
+        "@anolilab/semantic-release-pnpm": "8.1.40",
         "@semantic-release/changelog": "catalog:cli",
         "@semantic-release/commit-analyzer": "catalog:cli",
         "@semantic-release/exec": "catalog:cli",

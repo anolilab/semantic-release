@@ -67,7 +67,7 @@ jobs:
               uses: "anolilab/workflows/step/setup@24c7a0fcf8d2b5c679592b083229f6abf2fda0e0" # v26.1.0
               with:
                   run-signatures-audit: "false"
-                  node-version: "22.x"
+                  node-version: "22.24.0"
                   cache-prefix: "semantic-release"
 
             - name: "Build Production"
