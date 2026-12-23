@@ -1,3 +1,17 @@
+## @anolilab/semantic-release-clean-package-json [5.5.32](https://github.com/anolilab/semantic-release/compare/@anolilab/semantic-release-clean-package-json@5.5.31...@anolilab/semantic-release-clean-package-json@5.5.32) (2026-12-23)
+
+### Bug Fixes
+
+* **deps:** update dependencies, GitHub Actions and Node.js pins ([b6d7abd](https://github.com/anolilab/semantic-release/commit/b6d7abd19bfebc7806609379fad79800130d326d))
+
+
+### Dependencies
+
+* **@anolilab/semantic-release-pnpm:** upgraded to 8.1.41
+* **type-fest:** 5.10.0 → 6.0.3
+* **@visulima/path:** ^3.1.0 → ^5.0.1
+* **detect-indent:** ^7.0.2 → ^8.0.0
+
 ## @anolilab/semantic-release-clean-package-json [5.5.31](https://github.com/anolilab/semantic-release/compare/@anolilab/semantic-release-clean-package-json@5.5.30...@anolilab/semantic-release-clean-package-json@5.5.31) (2026-12-19)
 
 
