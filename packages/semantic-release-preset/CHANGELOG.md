@@ -1,3 +1,15 @@
+## @anolilab/semantic-release-preset [13.4.45](https://github.com/anolilab/semantic-release/compare/@anolilab/semantic-release-preset@13.4.44...@anolilab/semantic-release-preset@13.4.45) (2026-12-23)
+
+### Bug Fixes
+
+* **deps:** update dependencies, GitHub Actions and Node.js pins ([b6d7abd](https://github.com/anolilab/semantic-release/commit/b6d7abd19bfebc7806609379fad79800130d326d))
+
+
+### Dependencies
+
+* **@anolilab/semantic-release-clean-package-json:** upgraded to 5.5.32
+* **@anolilab/semantic-release-pnpm:** upgraded to 8.1.41
+
 ## @anolilab/semantic-release-preset [13.4.44](https://github.com/anolilab/semantic-release/compare/@anolilab/semantic-release-preset@13.4.43...@anolilab/semantic-release-preset@13.4.44) (2026-12-22)
 
 
