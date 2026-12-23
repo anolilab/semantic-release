@@ -62,6 +62,10 @@ const cli = yargs(hideBin(process.argv))
         describe: "Avoid hypothetical concurrent preparation collisions. Do not use if your project have cyclic dependencies.",
         type: "boolean",
     })
+    .option("publish-concurrency", {
+        describe: "Number of packages that can publish at the same time. Everything but the publish step still runs one package after the other. Default: 1",
+        type: "number",
+    })
     .option("first-parent", {
         describe: "Apply commit filtering to current branch only.",
         type: "boolean",

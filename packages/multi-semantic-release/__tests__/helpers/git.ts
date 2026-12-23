@@ -207,6 +207,17 @@ export const gitTag = (cwd: string, tagName: string, hash?: string): void => {
 };
 
 /**
+ * Get the names of all tags in a Git repository.
+ * @param cwd The CWD of the Git repository.
+ * @returns The tag names, sorted alphabetically.
+ */
+export const gitGetTags = (cwd: string): string[] => {
+    validate(cwd, "cwd: absolute");
+
+    return execaSync("git", ["tag", "--list"], { cwd }).stdout.split("\n");
+};
+
+/**
  * Get the commit message log of given commit SHA or branch name.
  * @param cwd The CWD of the Git repository.
  * @param number Limit the number of commits to output.

@@ -5,7 +5,7 @@ import type { ReleaseType } from "semver";
 
 import getCommitsFiltered from "./get-commits-filtered";
 import logger from "./logger";
-import type { Flags, MultiContext, Package, PackageCatalogChange, RootFileChanges, SemanticReleaseContext } from "./types";
+import type { Flags, MultiContext, Package, PackageCatalogChange, RootFileChanges, RunPublish, SemanticReleaseContext } from "./types";
 import { resolveReleaseType, resolveReleaseTypeFromStrategy, updateManifestDeps as updateManifestDependencies } from "./update-dependencies";
 import cleanPath from "./utils/clean-path";
 import type { CatalogChanges } from "./utils/detect-catalog-changes";
@@ -45,7 +45,11 @@ interface InlinePluginFunctions {
  * @returns A function that creates an inline package.
  * @internal
  */
-const createInlinePluginCreator = (_packages: Package[], multiContext: MultiContext, flags: Flags): ((npmPackage: Package) => InlinePluginFunctions) => {
+const createInlinePluginCreator = (
+    _packages: Package[],
+    multiContext: MultiContext,
+    flags: Flags,
+): ((npmPackage: Package, runPublish?: RunPublish) => InlinePluginFunctions) => {
     const { cwd } = multiContext;
     // Catalog changes are detected per package, since that package's own last release.
     // Packages sharing a last-release commit share the (cached) detection.
@@ -154,7 +158,7 @@ const createInlinePluginCreator = (_packages: Package[], multiContext: MultiCont
         return releaseType ? { changes, releaseType } : { changes: undefined };
     };
 
-    const createInlinePlugin = (npmPackage: Package): InlinePluginFunctions => {
+    const createInlinePlugin = (npmPackage: Package, runPublish: RunPublish = async (runPlugins) => await runPlugins()): InlinePluginFunctions => {
         const { dir, name, plugins } = npmPackage;
         const debugPrefix = `[${name}]`;
 
@@ -452,8 +456,10 @@ const createInlinePluginCreator = (_packages: Package[], multiContext: MultiCont
 
             let result: unknown[] = [];
 
-            if (plugins.publish) {
-                const publishResult = await plugins.publish(context);
+            const { publish: publishPlugins } = plugins;
+
+            if (publishPlugins) {
+                const publishResult = await runPublish(async () => await publishPlugins(context));
 
                 if (publishResult !== undefined) {
                     result = Array.isArray(publishResult) ? publishResult : [publishResult];
