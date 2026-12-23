@@ -168,6 +168,8 @@ onlyBuiltDependencies:
   - unrs-resolver
 
 overrides:
+  # domutils <4.1.0 is quadratic on deeply nested nodes; no 3.x or 2.x release carries the fix.
+  "domutils@<4.1.0": ">=4.1.0 <5"
   # textlint-rule-date-weekday-mismatch still declares chrono-node 1.x (GHSA-hpmr-g4pq-jhgp).
   chrono-node@<2.2.4: '>=2.10.3'
   # GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff. svgo and css-select still declare
@@ -199,3 +201,5 @@ audit:
     # stay on 10.x (see overrides): both are dev tooling matching patterns from our own config.
     - GHSA-g3hv-75wg-m249
     - GHSA-c859-jr93-m5j4
+patchedDependencies:
+  domutils@4.1.2: patches/domutils@4.1.2.patch
