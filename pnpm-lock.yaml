@@ -667,10 +667,10 @@ importers:
         specifier: catalog:lint
         version: 11.0.0(prettier@3.10.3)
       '@anolilab/semantic-release-clean-package-json':
-        specifier: 5.5.31
+        specifier: 5.5.32
         version: link:../semantic-release-clean-package-json
       '@anolilab/semantic-release-pnpm':
-        specifier: 8.1.40
+        specifier: 8.1.41
         version: link:../semantic-release-pnpm
       '@sebbo2002/semantic-release-jsr':
         specifier: catalog:cli
@@ -906,7 +906,7 @@ importers:
         specifier: catalog:lint
         version: 11.0.0(prettier@3.10.3)
       '@anolilab/semantic-release-pnpm':
-        specifier: 8.1.40
+        specifier: 8.1.41
         version: link:../semantic-release-pnpm
       '@semantic-release/changelog':
         specifier: catalog:cli
@@ -981,7 +981,7 @@ importers:
         specifier: catalog:prod
         version: 3.0.1
       '@anolilab/rc':
-        specifier: 4.0.10
+        specifier: 4.0.11
         version: link:../rc
       '@semantic-release/error':
         specifier: catalog:cli
@@ -1135,7 +1135,7 @@ importers:
   packages/semantic-release-preset:
     dependencies:
       '@anolilab/semantic-release-clean-package-json':
-        specifier: 5.5.31
+        specifier: 5.5.32
         version: link:../semantic-release-clean-package-json
       '@semantic-release/changelog':
         specifier: catalog:cli
@@ -1172,7 +1172,7 @@ importers:
         specifier: catalog:lint
         version: 11.0.0(prettier@3.10.3)
       '@anolilab/semantic-release-pnpm':
-        specifier: 8.1.40
+        specifier: 8.1.41
         version: link:../semantic-release-pnpm
       cross-env:
         specifier: catalog:node
