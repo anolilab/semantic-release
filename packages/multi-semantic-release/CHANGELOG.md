@@ -1,3 +1,17 @@
+## @anolilab/multi-semantic-release [4.6.9](https://github.com/anolilab/semantic-release/compare/@anolilab/multi-semantic-release@4.6.8...@anolilab/multi-semantic-release@4.6.9) (2026-12-23)
+
+### Bug Fixes
+
+* **deps:** update dependencies, GitHub Actions and Node.js pins ([b6d7abd](https://github.com/anolilab/semantic-release/commit/b6d7abd19bfebc7806609379fad79800130d326d))
+
+
+### Dependencies
+
+* **@anolilab/semantic-release-clean-package-json:** upgraded to 5.5.32
+* **@anolilab/semantic-release-pnpm:** upgraded to 8.1.41
+* **@visulima/path:** ^3.1.0 → ^5.0.1
+* **detect-indent:** ^7.0.2 → ^8.0.0
+
 ## @anolilab/multi-semantic-release [4.6.8](https://github.com/anolilab/semantic-release/compare/@anolilab/multi-semantic-release@4.6.7...@anolilab/multi-semantic-release@4.6.8) (2026-12-22)
 
 
