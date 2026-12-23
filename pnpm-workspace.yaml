@@ -183,7 +183,7 @@ overrides:
   minimatch@>=7.0.0 <11.0.10: '>=11.0.10 <12'
   # eslint-plugin-import-x and typedoc import minimatch's `makeRe`, which minimatch 11 removed.
   eslint-plugin-import-x>minimatch: ^10.2.6
-  typedoc>minimatch: ^10.2.6
+  typedoc>minimatch: ^11.0.22
   # GHSA-rfgr-cjwv-66j6. @anolilab/eslint-config pins semver 7.8.5 exactly.
   semver@>=7.0.0 <7.8.6: '>=7.8.6 <8'
 
