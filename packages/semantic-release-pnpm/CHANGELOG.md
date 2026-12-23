@@ -1,3 +1,17 @@
+## @anolilab/semantic-release-pnpm [8.1.41](https://github.com/anolilab/semantic-release/compare/@anolilab/semantic-release-pnpm@8.1.40...@anolilab/semantic-release-pnpm@8.1.41) (2026-12-23)
+
+### Bug Fixes
+
+* **deps:** update dependencies, GitHub Actions and Node.js pins ([b6d7abd](https://github.com/anolilab/semantic-release/commit/b6d7abd19bfebc7806609379fad79800130d326d))
+
+
+### Dependencies
+
+* **@anolilab/rc:** upgraded to 4.0.11
+* **@visulima/path:** ^3.1.0 → ^5.0.1
+* **@visulima/package:** 5.0.43 → 6.0.3
+* **detect-indent:** ^7.0.2 → ^8.0.0
+
 ## @anolilab/semantic-release-pnpm [8.1.40](https://github.com/anolilab/semantic-release/compare/@anolilab/semantic-release-pnpm@8.1.39...@anolilab/semantic-release-pnpm@8.1.40) (2026-12-22)
 
 
