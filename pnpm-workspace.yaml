@@ -176,7 +176,7 @@ overrides:
   # css-what ^7; css-what 8 keeps the same parse/stringify/isTraversal API.
   css-what@<8.1.0: '>=8.1.0'
   # GHSA-3g3m-2fjr-6pw4 and GHSA-qxr8-q827-836c.
-  glob@>=9.0.0 <=14.0.5: '>=14.0.6 <15'
+  glob@>=9.0.0 <=14.0.5: '>=14.0.6 <16'
   # GHSA-238p-pmpm-9mq7. micromark-extension-math declares katex ^0.16.
   katex@>=0.11.0 <0.18.2: ^0.19.1
   # GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4 and GHSA-3924-r96c-gp9w.
