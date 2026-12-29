@@ -1,3 +1,10 @@
+## @anolilab/multi-semantic-release [4.7.0](https://github.com/anolilab/semantic-release/compare/@anolilab/multi-semantic-release@4.6.9...@anolilab/multi-semantic-release@4.7.0) (2026-12-29)
+
+### Features
+
+* **multi-semantic-release:** publish packages in parallel ([70a1975](https://github.com/anolilab/semantic-release/commit/70a19753df7c9cfb5c03a78483908944abad2657))
+* **multi-semantic-release:** warn about a .npmrc shared by parallel publishes ([69eef52](https://github.com/anolilab/semantic-release/commit/69eef5233fd1f1a935909bc52401f3ecb4f373cd))
+
 ## @anolilab/multi-semantic-release [4.6.9](https://github.com/anolilab/semantic-release/compare/@anolilab/multi-semantic-release@4.6.8...@anolilab/multi-semantic-release@4.6.9) (2026-12-23)
 
 ### Bug Fixes
