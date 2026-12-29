@@ -1,3 +1,9 @@
+## @anolilab/rc [4.0.11](https://github.com/anolilab/semantic-release/compare/@anolilab/rc@4.0.10...@anolilab/rc@4.0.11) (2026-12-23)
+
+### Bug Fixes
+
+* **deps:** update dependencies, GitHub Actions and Node.js pins ([b6d7abd](https://github.com/anolilab/semantic-release/commit/b6d7abd19bfebc7806609379fad79800130d326d))
+
 ## @anolilab/rc [4.0.10](https://github.com/anolilab/semantic-release/compare/@anolilab/rc@4.0.9...@anolilab/rc@4.0.10) (2026-12-16)
 
 ### Bug Fixes

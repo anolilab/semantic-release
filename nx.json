@@ -74,7 +74,8 @@
     "parallel": 5,
     "extends": "@nx/workspace/presets/npm.json",
     "affected": {
-        "defaultBase": "main"
+        "defaultBase": "main",
+        "legacy": true
     },
     "defaultBase": "main",
     "$schema": "./node_modules/nx/schemas/nx-schema.json",

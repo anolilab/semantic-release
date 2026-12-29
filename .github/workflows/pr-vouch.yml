@@ -24,6 +24,6 @@ jobs:
             contents: "read"
             issues: "write" # to create the labels
             pull-requests: "write" # to apply them
-        uses: "anolilab/workflows/.github/workflows/vouch.yml@c69dbdcdfb274e317a1ca7a17b3457b19cbae527" # v24.2.2
+        uses: "anolilab/workflows/.github/workflows/vouch.yml@253eede9bf0602a89f9ad137fcaacf24c3853419" # v26.1.1
         with:
             target-repo: "anolilab/semantic-release"

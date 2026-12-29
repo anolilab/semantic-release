@@ -1,6 +1,6 @@
 {
     "name": "@anolilab/rc",
-    "version": "4.0.10",
+    "version": "4.0.11",
     "description": "The runtime configuration loader.",
     "keywords": [
         "anolilab",
@@ -100,7 +100,6 @@
         "@anolilab/eslint-config": "catalog:lint",
         "@anolilab/prettier-config": "catalog:lint",
         "@ckeditor/typedoc-plugins": "catalog:dev",
-        "@secretlint/secretlint-rule-preset-recommend": "catalog:lint",
         "@semantic-release/changelog": "catalog:cli",
         "@semantic-release/commit-analyzer": "catalog:cli",
         "@semantic-release/exec": "catalog:cli",

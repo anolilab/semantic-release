@@ -1,4 +1,3 @@
-/* eslint-disable jsdoc/check-indentation */
 
 /**
  * Copied from semantic-release package, as a workaround for https://github.com/Swatinem/rollup-plugin-dts/issues/162
