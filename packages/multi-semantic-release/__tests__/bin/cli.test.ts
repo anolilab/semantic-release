@@ -64,6 +64,27 @@ describe("multi-semantic-release CLI", () => {
         expect(out.stdout).toMatch("Released 2 of 2 packages");
     });
 
+    it("publish concurrency", { timeout: 60_000 }, async () => {
+        expect.assertions(2);
+
+        // Create Git repo with copy of Yarn workspaces fixture.
+        const cwd = gitInit();
+
+        copyDirectory(`${fixturesPath}/yarnWorkspaces/`, cwd);
+
+        gitCommitAll(cwd, "feat: Initial release");
+        gitInitOrigin(cwd);
+        gitPush(cwd);
+
+        await expect(execa("node", [msrBin, "--publish-concurrency=0"], { cwd, env: environment, extendEnv: false })).rejects.toThrow(
+            "publishConcurrency: Must be a positive integer",
+        );
+
+        const { stdout } = await execa("node", [msrBin, "--publish-concurrency=2"], { cwd, env: environment, extendEnv: false });
+
+        expect(stdout).toMatch("Released 4 of 4 packages, semantically!");
+    });
+
     it.each([
         ["--root-files.files=pnpm-lock.yaml,.npmrc", "--root-files.packages=msr-test-a,msr-test-b"],
         ["--trigger-root-files=pnpm-lock.yaml,.npmrc", "--root-files-packages=msr-test-a,msr-test-b"],

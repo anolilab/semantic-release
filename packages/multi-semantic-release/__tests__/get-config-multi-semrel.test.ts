@@ -27,6 +27,7 @@ describe("getConfig()", () => {
             firstParent: false,
             ignorePackages: [],
             ignorePrivate: true,
+            publishConcurrency: 1,
             sequentialInit: false,
             sequentialPrepare: true,
             // eslint-disable-next-line no-template-curly-in-string
