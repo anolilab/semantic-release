@@ -321,8 +321,8 @@ catalogs:
       version: 16.2.4
   markdown:
     typedoc-plugin-markdown:
-      specifier: 4.14.1
-      version: 4.14.1
+      specifier: 4.14.2
+      version: 4.14.2
   monorepo:
     '@nx/workspace':
       specifier: 24.2.1
@@ -692,7 +692,7 @@ importers:
         version: 17.0.35
       '@visulima/packem':
         specifier: catalog:dev
-        version: 4.0.8(a23dcbcebd9796094336f08f17272014)
+        version: 4.0.8(f6c507026b660293c35b86f5005ce050)
       '@visulima/pail':
         specifier: catalog:dev
         version: 6.0.1(@opentelemetry/api@1.9.1)
@@ -795,7 +795,7 @@ importers:
         version: 7.0.3(@visulima/yaml@2.0.0)(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(smol-toml@1.9.0)
       '@visulima/packem':
         specifier: catalog:dev
-        version: 4.0.8(a23dcbcebd9796094336f08f17272014)
+        version: 4.0.8(f6c507026b660293c35b86f5005ce050)
       '@visulima/pail':
         specifier: catalog:dev
         version: 6.0.1(@opentelemetry/api@1.9.1)
@@ -843,7 +843,7 @@ importers:
         version: 0.28.20(typescript@6.0.3)
       typedoc-plugin-markdown:
         specifier: catalog:markdown
-        version: 4.14.1(typedoc@0.28.20(typescript@6.0.3))
+        version: 4.14.2(typedoc@0.28.20(typescript@6.0.3))
       typedoc-plugin-rename-defaults:
         specifier: catalog:dev
         version: 0.7.3(typedoc@0.28.20(typescript@6.0.3))
@@ -907,7 +907,7 @@ importers:
         version: 3.0.3
       '@visulima/packem':
         specifier: catalog:dev
-        version: 4.0.8(a23dcbcebd9796094336f08f17272014)
+        version: 4.0.8(f6c507026b660293c35b86f5005ce050)
       '@visulima/pail':
         specifier: catalog:dev
         version: 6.0.1(@opentelemetry/api@1.9.1)
@@ -1043,7 +1043,7 @@ importers:
         version: 3.0.8
       '@visulima/packem':
         specifier: catalog:dev
-        version: 4.0.8(a23dcbcebd9796094336f08f17272014)
+        version: 4.0.8(f6c507026b660293c35b86f5005ce050)
       '@visulima/pail':
         specifier: catalog:dev
         version: 6.0.1(@opentelemetry/api@1.9.1)
@@ -9005,8 +9005,8 @@ packages:
   typedarray@0.0.6:
     resolution: {integrity: sha512-/aCDEGatGvZ2BIk+HmLf4ifCJFwvKFNb9/JeZPMulfgFracn9QFcAf5GO8B/mweUjSoblS5In0cWhqpfs/5PQA==}
 
-  typedoc-plugin-markdown@4.14.1:
-    resolution: {integrity: sha512-24XX0oqyBsjBIBNoSH4wbgQkouci/CmgmO1ZBSaVkrcflqXFL2PQ5zFOpkz+Ewow5xQ3q2You+wrcmilNepRKg==}
+  typedoc-plugin-markdown@4.14.2:
+    resolution: {integrity: sha512-noG7LyB7a9pv88DaGINvEg74wrc2SEMKntANgt8eI5siykGn+68YR5kb42Xflfd7eojNTTu6idPmPPdhV2IoIw==}
     engines: {node: '>= 18'}
     peerDependencies:
       typedoc: 0.28.x
@@ -12134,7 +12134,7 @@ snapshots:
       - rotating-file-stream
       - smol-toml
 
-  '@visulima/packem@4.0.8(a23dcbcebd9796094336f08f17272014)':
+  '@visulima/packem@4.0.8(f6c507026b660293c35b86f5005ce050)':
     dependencies:
       '@antfu/install-pkg': 2.1.0
       '@babel/core': 8.1.5
@@ -12175,7 +12175,7 @@ snapshots:
       postcss: 8.5.35
       rolldown: 1.5.1
       typedoc: 0.28.20(typescript@6.0.3)
-      typedoc-plugin-markdown: 4.14.1(typedoc@0.28.20(typescript@6.0.3))
+      typedoc-plugin-markdown: 4.14.2(typedoc@0.28.20(typescript@6.0.3))
       typedoc-plugin-rename-defaults: 0.7.3(typedoc@0.28.20(typescript@6.0.3))
       typescript: 6.0.3
     transitivePeerDependencies:
@@ -18412,7 +18412,7 @@ snapshots:
 
   typedarray@0.0.6: {}
 
-  typedoc-plugin-markdown@4.14.1(typedoc@0.28.20(typescript@6.0.3)):
+  typedoc-plugin-markdown@4.14.2(typedoc@0.28.20(typescript@6.0.3)):
     dependencies:
       typedoc: 0.28.20(typescript@6.0.3)
 
